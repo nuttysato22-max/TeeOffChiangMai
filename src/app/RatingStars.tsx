@@ -1,3 +1,4 @@
+import { T } from '@/app/language';
 import { Star, StarHalf } from 'lucide-react';
 
 type Props = {
@@ -25,7 +26,7 @@ const RatingStars = ({ rating, className = 'text-[#c9a85a]', size = 'size-4', sh
                 ))}
             </span>
             {showLabel ? (
-                <span className='text-[0.62rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'>Northbound package rating</span>
+                <span className='text-[0.62rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'><T text="Northbound package rating" /></span>
             ) : null}
         </span>
     );

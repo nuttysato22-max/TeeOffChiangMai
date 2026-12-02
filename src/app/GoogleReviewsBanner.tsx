@@ -1,3 +1,4 @@
+import { T } from '@/app/language';
 import Link from 'next/link';
 
 import { ArrowUpRight, Star } from 'lucide-react';
@@ -34,7 +35,7 @@ const GoogleReviewsBanner = ({ limit = 3 }: { limit?: number }) => (
                     <span className='flex size-10 items-center justify-center rounded-full bg-white'>
                         <GoogleLogo />
                     </span>
-                    <p className='text-[0.62rem] font-semibold tracking-[0.24em] text-white/70 uppercase'>Google reviews</p>
+                    <p className='text-[0.62rem] font-semibold tracking-[0.24em] text-white/70 uppercase'><T text="Google reviews" /></p>
                 </div>
                 <p className='travel-display mt-5 text-5xl leading-none'>{googleProfile.rating.toFixed(1)}</p>
                 <div className='mt-2 flex gap-1 text-[#e2c886]'>
@@ -43,8 +44,7 @@ const GoogleReviewsBanner = ({ limit = 3 }: { limit?: number }) => (
                     ))}
                 </div>
                 <p className='mt-3 text-sm text-white/70'>
-                    {googleProfile.count} reviews of <span className='text-white'>{googleProfile.name}</span>, our private tour
-                    service — the same team arranges your golf.
+                    {googleProfile.count} <T text="reviews of" />{' '}<span className='text-white'>{googleProfile.name}</span><T text=", our private tour service — the same team arranges your golf." />
                 </p>
             </div>
             <Link
@@ -52,7 +52,7 @@ const GoogleReviewsBanner = ({ limit = 3 }: { limit?: number }) => (
                 target='_blank'
                 rel='noopener noreferrer'
                 className='btn-lux-gold inline-flex items-center justify-center gap-2'>
-                Read all reviews on Google
+                <T text="Read all reviews on Google" />
                 <ArrowUpRight className='size-3.5' />
             </Link>
         </div>
@@ -86,7 +86,7 @@ const GoogleReviewsBanner = ({ limit = 3 }: { limit?: number }) => (
                     <div className='mt-5 border-t border-[#14382a]/10 pt-4'>
                         <p className='travel-display text-lg leading-tight text-[#14382a]'>{review.name}</p>
                         <p className='mt-0.5 text-xs text-slate-500'>
-                            {formatReviewDate(review.date)} · Chiang Mai Driver by May
+                            {formatReviewDate(review.date)} <T text="· Chiang Mai Driver by May" />
                         </p>
                     </div>
                 </Link>

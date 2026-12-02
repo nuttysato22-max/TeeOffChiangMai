@@ -1,3 +1,4 @@
+import { T } from '@/app/language';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -23,7 +24,7 @@ const GolfDaysPage = () => {
             <PageHero
                 title={
                     <>
-                        Golf days <span className='text-[#e2c886] italic'>in Chiang Mai</span>
+                        <T text="Golf days" />{' '}<span className='text-[#e2c886] italic'><T text="in Chiang Mai" /></span>
                     </>
                 }
                 subtitle='One round, seven courses. Green fee and hotel transfers included.'
@@ -44,13 +45,13 @@ const GolfDaysPage = () => {
                 <div className='mx-auto flex max-w-[90rem] flex-col gap-8 px-5 text-white sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8'>
                     <div data-reveal='text-left' className='max-w-xl'>
                         <h2 className='travel-display text-[2.6rem] leading-tight sm:text-6xl'>
-                            Staying a week? <span className='text-[#e2c886] italic'>Make it a golf holiday.</span>
+                            <T text="Staying a week?" />{' '}<span className='text-[#e2c886] italic'><T text="Make it a golf holiday." /></span>
                         </h2>
-                        <p className='mt-4 text-base text-white/75'>Golf holiday packages with 2, 3 or 4 rounds and days out in between.</p>
+                        <p className='mt-4 text-base text-white/75'><T text="Golf holiday packages with 2, 3 or 4 rounds and days out in between." /></p>
                     </div>
                     <div data-reveal='text-right' style={{ transitionDelay: '120ms' }} className='flex flex-col gap-3 sm:flex-row'>
                         <Link href='/golf-holidays' className='btn-lux-gold inline-flex items-center justify-center gap-2'>
-                            Golf holidays
+                            <T text="Golf holidays" />
                             <ArrowRight className='size-3.5' />
                         </Link>
                         <Link
@@ -58,7 +59,7 @@ const GolfDaysPage = () => {
                             target='_blank'
                             rel='noopener noreferrer'
                             className='btn-lux-ghost-light inline-flex items-center justify-center gap-2'>
-                            Ask on WhatsApp
+                            <T text="Ask on WhatsApp" />
                             <ArrowUpRight className='size-3.5' />
                         </Link>
                     </div>

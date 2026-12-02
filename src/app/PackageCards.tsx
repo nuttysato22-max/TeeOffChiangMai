@@ -1,3 +1,4 @@
+import { T } from '@/app/language';
 import Link from 'next/link';
 
 import CourseImage from '@/app/CourseImage';
@@ -27,11 +28,11 @@ const PackageCards = ({ className = '' }: { className?: string }) => (
                         imgClassName='transition duration-700 group-hover:scale-105'
                     />
                     <div className='absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,28,20,0.05)_25%,rgba(10,28,20,0.9)_100%)]' />
-                    <h3 className='travel-display text-4xl'>{tier.name}</h3>
+                    <h3 className='travel-display text-4xl'><T text={tier.name} /></h3>
                     <p className='mt-2 text-sm text-white/75'>{pkg.courses.map((c) => c.shortName).join(' · ')}</p>
                     <div className='mt-5 flex items-end justify-between border-t border-white/25 pt-4'>
                         <p className='text-sm text-white/80'>
-                            3 rounds from
+                            <T text="3 rounds from" />
                             <span className='travel-display block text-3xl text-white'>
                                 <Price thb={pkg.golfFromPerGolfer4} />
                             </span>

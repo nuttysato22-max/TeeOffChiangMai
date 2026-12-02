@@ -1,5 +1,6 @@
 'use client';
 
+import { T, useLanguage } from '@/app/language';
 import { useState } from 'react';
 import Link from 'next/link';
 
@@ -13,6 +14,7 @@ import { Price } from '@/app/currency';
 
 const HolidayPackages = () => {
     const [rounds, setRounds] = useState<RoundsPerWeek>(3);
+    const { translate } = useLanguage();
     const [golfers, setGolfers] = useState<1 | 2 | 3 | 4>(2);
     // "Best rated": the package whose courses have the highest average Northbound rating
     const averageRating = (id: (typeof holidayTiers)[number]['id']) => {
@@ -27,11 +29,11 @@ const HolidayPackages = () => {
             {/* Selection bar: golfers + rounds per week */}
             <div className='mx-auto flex max-w-3xl flex-col items-stretch gap-4 rounded-md border border-[#14382a]/12 bg-white/80 px-5 py-4 backdrop-blur sm:flex-row sm:items-center sm:justify-between sm:px-6'>
                 <div className='flex items-center justify-between gap-4 sm:justify-start'>
-                    <span className='text-[0.62rem] font-semibold tracking-[0.24em] text-slate-500 uppercase'>Golfers</span>
+                    <span className='text-[0.62rem] font-semibold tracking-[0.24em] text-slate-500 uppercase'><T text="Golfers" /></span>
                     <div className='flex items-center gap-3'>
                         <button
                             type='button'
-                            aria-label='Fewer golfers'
+                            aria-label={translate('Fewer golfers')}
                             disabled={golfers === 1}
                             onClick={() => changeGolfers(-1)}
                             className='flex size-9 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
@@ -42,7 +44,7 @@ const HolidayPackages = () => {
                         </span>
                         <button
                             type='button'
-                            aria-label='More golfers'
+                            aria-label={translate('More golfers')}
                             disabled={golfers === 4}
                             onClick={() => changeGolfers(1)}
                             className='flex size-9 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
@@ -54,8 +56,8 @@ const HolidayPackages = () => {
                 <div className='hidden h-8 w-px bg-[#14382a]/12 sm:block' />
 
                 <div className='flex items-center justify-between gap-4 sm:justify-start'>
-                    <span className='text-[0.62rem] font-semibold tracking-[0.24em] text-slate-500 uppercase'>Rounds per week</span>
-                    <div role='tablist' aria-label='Rounds per week' className='inline-flex rounded-full border border-[#14382a]/15 bg-white p-1'>
+                    <span className='text-[0.62rem] font-semibold tracking-[0.24em] text-slate-500 uppercase'><T text="Rounds per week" /></span>
+                    <div role='tablist' aria-label={translate('Rounds per week')} className='inline-flex rounded-full border border-[#14382a]/15 bg-white p-1'>
                         {roundsPerWeekOptions.map((option) => (
                             <button
                                 key={option}
@@ -73,7 +75,7 @@ const HolidayPackages = () => {
                 </div>
             </div>
             <p className='mt-3 text-center text-sm text-slate-500'>
-                {rounds} rounds of golf · {7 - rounds} days to explore
+                {rounds} <T text="rounds of golf ·" />{' '}{7 - rounds} <T text="days to explore" />
             </p>
 
             <div className='mt-10 grid gap-5 lg:grid-cols-3'>
@@ -97,30 +99,30 @@ const HolidayPackages = () => {
                                 <div className='absolute inset-0 bg-[linear-gradient(180deg,rgba(10,28,20,0.1)_0%,rgba(10,28,20,0.75)_100%)]' />
                                 {featured ? (
                                     <span className='absolute top-4 right-4 rounded-full bg-[#c9a85a] px-3 py-1 text-[0.6rem] font-semibold tracking-[0.22em] text-[#10291f] uppercase'>
-                                        Best rated
+                                        <T text="Best rated" />
                                     </span>
                                 ) : null}
                                 <div className='absolute inset-x-6 bottom-5 text-white'>
                                     <p className='text-[0.6rem] font-semibold tracking-[0.3em] text-[#e2c886] uppercase'>
-                                        {rounds} rounds · 1 week
+                                        {rounds} <T text="rounds · 1 week" />
                                     </p>
-                                    <h3 className='travel-display mt-1 text-4xl leading-none'>{tier.name}</h3>
+                                    <h3 className='travel-display mt-1 text-4xl leading-none'><T text={tier.name} /></h3>
                                 </div>
                             </div>
 
                             <div className='flex flex-1 flex-col p-6 sm:p-7'>
-                                <p className='text-[0.92rem] leading-6 text-slate-600 italic'>{tier.tagline}</p>
+                                <p className='text-[0.92rem] leading-6 text-slate-600 italic'><T text={tier.tagline} /></p>
 
                                 <div className='mt-5 border-y border-[#14382a]/10 py-4'>
-                                    <p className='text-[0.6rem] font-semibold tracking-[0.28em] text-[#9a7b3c] uppercase'>Golf</p>
+                                    <p className='text-[0.6rem] font-semibold tracking-[0.28em] text-[#9a7b3c] uppercase'><T text="Golf" /></p>
                                     <p className='mt-1 flex flex-wrap items-baseline gap-x-2'>
                                         <span className='travel-display text-[2.2rem] leading-none whitespace-nowrap text-[#14382a] tabular-nums'>
                                             <Price thb={pkg.golfPerGolfer(golfers)} />
                                         </span>
-                                        <span className='text-sm text-slate-500'>per golfer</span>
+                                        <span className='text-sm text-slate-500'><T text="per golfer" /></span>
                                     </p>
                                     <p className='mt-3 flex items-baseline justify-between gap-4 text-sm text-slate-500'>
-                                        Total
+                                        <T text="Total" />
                                         <span className='font-semibold text-[#14382a] tabular-nums'>
                                             <Price thb={pkg.golfPerGolfer(golfers) * golfers} />
                                         </span>
@@ -128,7 +130,7 @@ const HolidayPackages = () => {
                                 </div>
 
                                 <p className='mt-5 text-[0.6rem] font-semibold tracking-[0.28em] text-slate-500 uppercase'>
-                                    Your courses
+                                    <T text="Your courses" />
                                 </p>
                                 <ol className='mt-3 grid gap-2.5'>
                                     {pkg.courses.map((course, index) => (
@@ -145,7 +147,7 @@ const HolidayPackages = () => {
                                     target='_blank'
                                     rel='noopener noreferrer'
                                     className={`${featured ? 'btn-lux-gold' : 'btn-lux'} mt-7 inline-flex items-center justify-center gap-2`}>
-                                    Plan this holiday
+                                    <T text="Plan this holiday" />
                                     <ArrowUpRight className='size-3.5' />
                                 </Link>
                             </div>
@@ -155,8 +157,7 @@ const HolidayPackages = () => {
             </div>
 
             <p className='mx-auto mt-8 max-w-2xl text-center text-xs leading-5 text-slate-500'>
-                Golf price per golfer: green fees and hotel transfers on golf days. Hotels and sightseeing are quoted for your
-                group.
+                <T text="Golf price per golfer: green fees and hotel transfers on golf days. Hotels and sightseeing are quoted for your group." />
             </p>
         </div>
     );

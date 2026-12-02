@@ -3,11 +3,14 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 
-export type Currency = 'THB' | 'EUR' | 'USD';
-export const currencies: Currency[] = ['THB', 'EUR', 'USD'];
+import { LocaleSelect, useLanguage } from '@/app/language';
 
-/** Fallback rates (1 THB = x), ECB via Frankfurter on 2026-11-17. Live rates replace these on load. */
-const FALLBACK_RATES: Record<Currency, number> = { THB: 1, EUR: 0.026891, USD: 0.029551 };
+export const currencies = ['THB', 'EUR', 'USD', 'KRW', 'JPY'] as const;
+export type Currency = (typeof currencies)[number];
+const foreignCurrencies = currencies.slice(1);
+
+/** Late 2026 reference rates per THB, used when the Frankfurter request is unavailable. */
+const FALLBACK_RATES: Record<Currency, number> = { THB: 1, EUR: 0.026891, USD: 0.029551, KRW: 39.582, JPY: 4.7203 };
 const STORAGE_KEY = 'teeoff-currency';
 
 type CurrencyState = {
@@ -34,12 +37,15 @@ export const CurrencyProvider = ({ children }: { children: ReactNode }) => {
             // storage unavailable: keep THB
         }
 
-        fetch('https://api.frankfurter.dev/v1/latest?from=THB&to=EUR,USD')
+        fetch(`https://api.frankfurter.dev/v1/latest?base=THB&symbols=${foreignCurrencies.join(',')}`)
             .then((res) => (res.ok ? res.json() : null))
             .then((data) => {
-                if (data?.rates?.EUR && data?.rates?.USD) {
-                    setRates({ THB: 1, EUR: data.rates.EUR, USD: data.rates.USD });
+                const latest = { ...FALLBACK_RATES };
+                for (const code of foreignCurrencies) {
+                    const rate = data?.rates?.[code];
+                    if (typeof rate === 'number' && Number.isFinite(rate) && rate > 0) latest[code] = rate;
                 }
+                setRates(latest);
             })
             .catch(() => {
                 // offline or blocked: fallback rates stay
@@ -60,7 +66,7 @@ export const CurrencyProvider = ({ children }: { children: ReactNode }) => {
 
 export const useCurrency = () => useContext(CurrencyContext);
 
-const symbols: Record<Currency, string> = { THB: '', EUR: '€', USD: '$' };
+const symbols: Record<Currency, string> = { THB: '', EUR: '€', USD: '$', KRW: '₩', JPY: '¥' };
 
 export const formatMoney = (thb: number, currency: Currency, rates: Record<Currency, number>) => {
     if (currency === 'THB') return `${Math.round(thb).toLocaleString('en-US')} THB`;
@@ -73,38 +79,21 @@ export const formatMoney = (thb: number, currency: Currency, rates: Record<Curre
 export const Price = ({ thb }: { thb: number }) => {
     const { currency, rates } = useCurrency();
 
-    return <>{formatMoney(thb, currency, rates)}</>;
+    const { translate } = useLanguage();
+    const amount = formatMoney(thb, currency, rates);
+
+    return currency === 'THB'
+        ? amount
+        : <span title={`${translate('Estimated conversion')} · ${formatMoney(thb, 'THB', rates)}`}>≈{amount}</span>;
 };
 
-/** THB / EUR / USD toggle. */
-export const CurrencySelector = ({ light = false, className = '' }: { light?: boolean; className?: string }) => {
+export const CurrencySelector = ({ light }: { light?: boolean }) => {
     const { currency, setCurrency } = useCurrency();
+    const { translate } = useLanguage();
 
     return (
-        <div
-            role='group'
-            aria-label='Currency'
-            className={`inline-flex items-center rounded-full border p-0.5 ${
-                light ? 'border-white/35' : 'border-[#14382a]/20'
-            } ${className}`}>
-            {currencies.map((c) => (
-                <button
-                    key={c}
-                    type='button'
-                    aria-pressed={currency === c}
-                    onClick={() => setCurrency(c)}
-                    className={`rounded-full px-2.5 py-1 text-[0.62rem] font-semibold tracking-[0.12em] transition ${
-                        currency === c
-                            ? light
-                                ? 'bg-white text-[#14382a]'
-                                : 'bg-[#14382a] text-white'
-                            : light
-                              ? 'text-white/75 hover:text-white'
-                              : 'text-[#14382a]/65 hover:text-[#14382a]'
-                    }`}>
-                    {c}
-                </button>
-            ))}
-        </div>
+        <LocaleSelect label={translate('Currency')} value={currency} onChange={(value) => setCurrency(value as Currency)} light={light}>
+            {currencies.map((code) => <option key={code} value={code}>{code}</option>)}
+        </LocaleSelect>
     );
 };

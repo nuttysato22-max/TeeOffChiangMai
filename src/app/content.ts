@@ -112,8 +112,8 @@ export const faqGroups = [
             faqByQuestion('Do I need to pay a deposit?'),
             faqByQuestion('Do you offer rain checks?'),
             {
-                question: 'Are prices in euros or dollars?',
-                answer: 'Our prices are in Thai baht. The euro and dollar amounts on the site are approximate, based on the latest exchange rate.'
+                question: 'Can I view prices in another currency?',
+                answer: 'Bookings are priced in Thai baht (THB). The currency selector shows estimates in EUR, USD, KRW or JPY.'
             }
         ]
     }

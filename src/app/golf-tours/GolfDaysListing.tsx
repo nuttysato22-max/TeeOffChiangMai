@@ -1,5 +1,6 @@
 'use client';
 
+import { T, useLanguage } from '@/app/language';
 import { useState } from 'react';
 import Link from 'next/link';
 
@@ -23,6 +24,7 @@ const enquiry = (course: GolfCourse, golfers: number) =>
 const facilityText = (value: Facility | undefined) => (value === true ? 'Yes' : value === false ? 'No' : 'Not listed — ask us');
 
 const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: boolean; bestRated: boolean }) => {
+    const { translate } = useLanguage();
     const [golfers, setGolfers] = useState(2);
     const shots: LightboxShot[] = [
         ...(course.image ? [{ caption: course.name, src: course.image }] : []),
@@ -44,14 +46,14 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                 <button
                     type='button'
                     onClick={() => main && setZoom(active)}
-                    aria-label={main ? `Enlarge photo: ${main.caption}` : undefined}
+                    aria-label={main ? `${translate('Enlarge photo')} · ${translate(main.caption)}` : undefined}
                     disabled={!main}
                     className='group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-md bg-[#0f2a1f] disabled:cursor-default'>
                     <CourseImage
                         key={main?.src}
                         src={main?.src}
                         alt={main?.caption ?? course.name}
-                        caption={main ? undefined : 'Course photo coming soon'}
+                        caption={main ? undefined : translate('Course photo coming soon')}
                         className='absolute inset-0'
                         imgClassName='transition duration-700 group-hover:scale-[1.03]'
                     />
@@ -62,7 +64,7 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                     ) : null}
                     {bestRated ? (
                         <span className='absolute top-4 left-4 rounded-full bg-[#c9a85a] px-3 py-1 text-[0.6rem] font-semibold tracking-[0.22em] text-[#10291f] uppercase'>
-                            Best rated
+                            <T text="Best rated" />
                         </span>
                     ) : null}
                 </button>
@@ -72,7 +74,7 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                             <button
                                 key={shot.src}
                                 type='button'
-                                aria-label={`Show photo: ${shot.caption}`}
+                                aria-label={`${translate('Show photo')} · ${translate(shot.caption)}`}
                                 onClick={() => setActive(i)}
                                 className={`relative h-14 w-20 flex-none overflow-hidden rounded-[3px] transition ${
                                     i === active ? 'ring-2 ring-[#c9a85a] ring-offset-2 ring-offset-[#f8f5ee]' : 'opacity-70 hover:opacity-100'
@@ -90,27 +92,27 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                 <RatingStars rating={course.rating} size='size-6' showLabel />
                 <h3 className='travel-display mt-4 text-[2.4rem] leading-[1] text-[#14382a] sm:text-5xl'>{course.name}</h3>
                 <p className='mt-3 text-[0.66rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'>
-                    {course.format} · {course.playOptions}
-                    {course.drivingRange ? ' · Driving range' : ''}
+                    <T text={course.format} /> · <T text={course.playOptions} />
+                    {course.drivingRange ? <> · <T text="Driving range" /></> : null}
                 </p>
-                <p className='mt-4 max-w-lg text-base text-slate-600'>{course.description}</p>
+                <p className='mt-4 max-w-lg text-base text-slate-600'><T text={course.description} /></p>
 
                 {/* Price, golfers and total together */}
                 <div className='mt-7 rounded-md border border-[#14382a]/12 bg-white/75 p-4 sm:p-5'>
-                    <p className='text-[0.62rem] font-semibold tracking-[0.24em] text-[#9a7b3c] uppercase'>{pkg.label}</p>
+                    <p className='text-[0.62rem] font-semibold tracking-[0.24em] text-[#9a7b3c] uppercase'><T text={pkg.label} /></p>
                     <div className='mt-2 grid grid-cols-[1fr_auto] items-end gap-x-4 gap-y-4 sm:grid-cols-[1fr_auto_auto]'>
                         <p className='flex flex-wrap items-baseline gap-x-2'>
                             <span className='travel-display text-4xl leading-none whitespace-nowrap text-[#14382a] tabular-nums'>
                                 <Price thb={pkg.perGolfer[golfers - 1]} />
                             </span>
-                            <span className='text-sm text-slate-500'>per golfer</span>
+                            <span className='text-sm text-slate-500'><T text="per golfer" /></span>
                         </p>
                         <div className='flex flex-col items-center gap-1'>
-                            <span className='text-[0.58rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'>Golfers</span>
+                            <span className='text-[0.58rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'><T text="Golfers" /></span>
                             <div className='flex items-center gap-2'>
                                 <button
                                     type='button'
-                                    aria-label={`Fewer golfers for ${course.shortName}`}
+                                    aria-label={`${translate('Fewer golfers')} · ${course.shortName}`}
                                     disabled={golfers === 1}
                                     onClick={() => setGolfers((n) => Math.max(1, n - 1))}
                                     className='flex size-8 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
@@ -121,7 +123,7 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                                 </span>
                                 <button
                                     type='button'
-                                    aria-label={`More golfers for ${course.shortName}`}
+                                    aria-label={`${translate('More golfers')} · ${course.shortName}`}
                                     disabled={golfers === 4}
                                     onClick={() => setGolfers((n) => Math.min(4, n + 1))}
                                     className='flex size-8 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
@@ -130,7 +132,7 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                             </div>
                         </div>
                         <p className='col-span-2 flex items-baseline justify-between gap-3 border-t border-[#14382a]/10 pt-3 text-sm text-slate-500 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right'>
-                            Total
+                            <T text="Total" />
                             <span className='block font-semibold text-[#14382a] tabular-nums'>
                                 <Price thb={pkg.total[golfers - 1]} />
                             </span>
@@ -143,49 +145,49 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                     {course.note ? (
                         <li className='flex gap-2'>
                             <Info className='mt-0.5 size-4 flex-none text-[#9a7b3c]' />
-                            {course.note}
+                            <T text={course.note} />
                         </li>
                     ) : null}
                     <li className='flex gap-2'>
                         <Info className='mt-0.5 size-4 flex-none text-[#9a7b3c]' />
                         <span>
-                            Caddie fee: paid separately at the course. <strong className='font-semibold text-[#14382a]'>Caddie tips are mandatory and paid separately.</strong>
+                            <T text="Caddie fee: paid separately at the course." />{' '}<strong className='font-semibold text-[#14382a]'><T text="Caddie tips are mandatory and paid separately." /></strong>
                         </span>
                     </li>
                     <li className='flex gap-2'>
                         <Info className='mt-0.5 size-4 flex-none text-[#9a7b3c]' />
-                        Food and drinks are not included.
+                        <T text="Food and drinks are not included." />
                     </li>
                 </ul>
 
                 {/* Expandable course details */}
                 <details className='group mt-5 border-y border-[#14382a]/12'>
                     <summary className='flex cursor-pointer list-none items-center justify-between gap-4 py-3.5 text-[0.68rem] font-semibold tracking-[0.2em] text-[#14382a] uppercase [&::-webkit-details-marker]:hidden'>
-                        Course details
+                        <T text="Course details" />
                         <Plus className='size-4 transition group-open:rotate-45' />
                     </summary>
                     <dl className='grid gap-x-6 gap-y-3 pb-5 text-sm sm:grid-cols-2'>
                         <div>
-                            <dt className='text-[0.6rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'>Transfer from central Chiang Mai</dt>
-                            <dd className='mt-0.5 text-[#14382a]'>{details?.transfer ?? 'Ask us'}</dd>
+                            <dt className='text-[0.6rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'><T text="Transfer from central Chiang Mai" /></dt>
+                            <dd className='mt-0.5 text-[#14382a]'><T text={details?.transfer ?? 'Ask us'} /></dd>
                         </div>
                         <div>
-                            <dt className='text-[0.6rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'>Driving range</dt>
+                            <dt className='text-[0.6rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'><T text="Driving range" /></dt>
                             <dd className='mt-0.5 text-[#14382a]'>
-                                {facilityText(details ? details.drivingRange : course.drivingRange ? true : null)}
+                                <T text={facilityText(details ? details.drivingRange : course.drivingRange ? true : null)} />
                             </dd>
                         </div>
                         <div>
-                            <dt className='text-[0.6rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'>Locker rooms</dt>
-                            <dd className='mt-0.5 text-[#14382a]'>{facilityText(details?.lockerRooms)}</dd>
+                            <dt className='text-[0.6rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'><T text="Locker rooms" /></dt>
+                            <dd className='mt-0.5 text-[#14382a]'><T text={facilityText(details?.lockerRooms)} /></dd>
                         </div>
                         <div>
-                            <dt className='text-[0.6rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'>Showers</dt>
-                            <dd className='mt-0.5 text-[#14382a]'>{facilityText(details?.showers)}</dd>
+                            <dt className='text-[0.6rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'><T text="Showers" /></dt>
+                            <dd className='mt-0.5 text-[#14382a]'><T text={facilityText(details?.showers)} /></dd>
                         </div>
                         <div className='sm:col-span-2'>
-                            <dt className='text-[0.6rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'>Other facilities</dt>
-                            <dd className='mt-0.5 text-[#14382a]'>{details?.other.length ? details.other.join(' · ') : 'Ask us'}</dd>
+                            <dt className='text-[0.6rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'><T text="Other facilities" /></dt>
+                            <dd className='mt-0.5 text-[#14382a]'>{details?.other.length ? details.other.map((facility) => translate(facility)).join(' · ') : translate('Ask us')}</dd>
                         </div>
                     </dl>
                 </details>
@@ -196,13 +198,13 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                         target='_blank'
                         rel='noopener noreferrer'
                         className='btn-lux inline-flex items-center gap-2'>
-                        Check tee times
+                        <T text="Check tee times" />
                         <ArrowUpRight className='size-3.5' />
                     </Link>
                     <Link
                         href='/golf-holidays#plan-your-week'
                         className='inline-flex items-center gap-2 border-b border-[#c9a85a]/70 pb-1 text-[0.68rem] font-semibold tracking-[0.2em] text-[#14382a] uppercase'>
-                        Add to a golf week
+                        <T text="Add to a golf week" />
                         <ArrowRight className='size-3.5' />
                     </Link>
                 </div>
@@ -236,13 +238,13 @@ const GolfDaysListing = () => {
                                 className={`rounded-full px-4 py-1.5 text-[0.66rem] font-semibold tracking-[0.18em] uppercase transition ${
                                     sort === key ? 'bg-[#14382a] text-white' : 'text-[#14382a]/65 hover:text-[#14382a]'
                                 }`}>
-                                {key === 'price' ? 'Lowest price' : 'Top rated'}
+                                <T text={key === 'price' ? 'Lowest price' : 'Top rated'} />
                             </button>
                         ))}
                     </div>
                     <p className='hidden items-center gap-2 text-xs text-slate-500 sm:flex'>
                         <Check className='size-3.5 text-[#9a7b3c]' />
-                        Green fee + private hotel transfers included
+                        <T text="Green fee + private hotel transfers included" />
                     </p>
                 </div>
             </div>

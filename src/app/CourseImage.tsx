@@ -1,3 +1,4 @@
+import { T } from '@/app/language';
 import { Flag } from 'lucide-react';
 
 type CourseImageProps = {
@@ -32,7 +33,7 @@ const CourseImage = ({ src, alt, caption, className = '', imgClassName = '' }: C
             </svg>
             <div className='absolute inset-x-0 top-[22%] flex flex-col items-center gap-2 text-white/80'>
                 <Flag className='size-7 text-[#e4c98a]' />
-                {caption ? <span className='px-3 text-center text-xs font-semibold tracking-[0.14em] uppercase'>{caption}</span> : null}
+                {caption ? <span className='px-3 text-center text-xs font-semibold tracking-[0.14em] uppercase'><T text={caption} /></span> : null}
             </div>
         </div>
     );

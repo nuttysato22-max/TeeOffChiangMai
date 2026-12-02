@@ -1,5 +1,6 @@
 'use client';
 
+import { T, useLanguage } from '@/app/language';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 
@@ -33,6 +34,7 @@ const addDays = (iso: string, n: number) => {
 };
 
 const WeekPlanner = () => {
+    const { language, translate } = useLanguage();
     const [groupSize, setGroupSize] = useState(2);
     const [startDate, setStartDate] = useState('');
     const [days, setDays] = useState<DayPlan[]>(() => [
@@ -54,13 +56,18 @@ const WeekPlanner = () => {
         setDay(index, { kind: 'golf', slug: value, packageIndex: cheapestIndex(course, groupSize) });
     };
 
-    const dayLabel = (index: number) => {
-        if (!startDate) return { top: `Day ${index + 1}`, bottom: '' };
+    const dayLabel = (index: number, locale = language) => {
+        if (!startDate) {
+            const day = index + 1;
+            const top = locale === 'ko' ? `${day}일차` : locale === 'ja' ? `${day}日目` : `Day ${day}`;
+
+            return { top, bottom: '' };
+        }
         const d = addDays(startDate, index);
 
         return {
-            top: d.toLocaleDateString('en-GB', { weekday: 'short' }),
-            bottom: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+            top: d.toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { weekday: 'short' }),
+            bottom: d.toLocaleDateString(locale === 'en' ? 'en-GB' : locale, { day: 'numeric', month: 'short' })
         };
     };
 
@@ -96,7 +103,7 @@ const WeekPlanner = () => {
 
     const enquiryText = (() => {
         const lines = summary.rows.map((r) => {
-            const { top, bottom } = dayLabel(r.index);
+            const { top, bottom } = dayLabel(r.index, 'en');
             const label = `${top}${bottom ? ` ${bottom}` : ''}`;
             if (r.day.kind === 'golf' && r.course && r.pkg)
                 return `${label}: ${r.course.name} (${r.pkg.label})`;
@@ -121,11 +128,11 @@ const WeekPlanner = () => {
             <div className='flex flex-col gap-5 rounded-md border border-[#14382a]/10 bg-white p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6'>
                 <div className='flex flex-wrap items-end gap-6'>
                     <div>
-                        <p className='text-[0.62rem] font-semibold tracking-[0.24em] text-slate-500 uppercase'>Golfers</p>
+                        <p className='text-[0.62rem] font-semibold tracking-[0.24em] text-slate-500 uppercase'><T text="Golfers" /></p>
                         <div className='mt-2 flex items-center gap-3'>
                             <button
                                 type='button'
-                                aria-label='Fewer golfers'
+                                aria-label={translate('Fewer golfers')}
                                 onClick={() => setGroupSize((n) => Math.max(1, n - 1))}
                                 disabled={groupSize === 1}
                                 className='flex size-9 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
@@ -134,7 +141,7 @@ const WeekPlanner = () => {
                             <span className='travel-display w-6 text-center text-3xl text-[#14382a] tabular-nums'>{groupSize}</span>
                             <button
                                 type='button'
-                                aria-label='More golfers'
+                                aria-label={translate('More golfers')}
                                 onClick={() => setGroupSize((n) => Math.min(MAX_GROUP, n + 1))}
                                 disabled={groupSize === MAX_GROUP}
                                 className='flex size-9 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
@@ -144,7 +151,7 @@ const WeekPlanner = () => {
                     </div>
                     <label className='block'>
                         <span className='text-[0.62rem] font-semibold tracking-[0.24em] text-slate-500 uppercase'>
-                            First day (optional)
+                            <T text="First day (optional)" />
                         </span>
                         <input
                             type='date'
@@ -155,13 +162,13 @@ const WeekPlanner = () => {
                     </label>
                 </div>
                 <div className='flex items-center gap-4'>
-                    <p className='text-xs text-slate-500'>More than 4 golfers? Ask us for a group quote.</p>
+                    <p className='text-xs text-slate-500'><T text="More than 4 golfers? Ask us for a group quote." /></p>
                     <button
                         type='button'
                         onClick={reset}
                         className='inline-flex items-center gap-1.5 text-[0.68rem] font-semibold tracking-[0.18em] whitespace-nowrap text-[#14382a]/70 uppercase hover:text-[#14382a]'>
                         <RotateCcw className='size-3.5' />
-                        Clear
+                        <T text="Clear" />
                     </button>
                 </div>
             </div>
@@ -203,9 +210,9 @@ const WeekPlanner = () => {
                                     value={selectValue}
                                     onChange={(e) => onSelect(index, e.target.value)}
                                     className='w-full rounded border border-[#14382a]/15 bg-white px-2 py-2 text-[0.8rem] text-[#14382a] outline-none focus:border-[#c9a85a]'>
-                                    <option value='free'>Free day</option>
-                                    <option value='sightseeing'>Sightseeing</option>
-                                    <optgroup label='Golf'>
+                                    <option value='free'><T text="Free day" /></option>
+                                    <option value='sightseeing'><T text="Sightseeing" /></option>
+                                    <optgroup label={translate('Golf')}>
                                         {golfCourses.map((c) => (
                                             <option key={c.slug} value={c.slug}>
                                                 {c.shortName}
@@ -226,7 +233,7 @@ const WeekPlanner = () => {
                                                         ? 'bg-[#14382a] text-white'
                                                         : 'bg-[#efe9dc] text-[#14382a]/70 hover:text-[#14382a]'
                                                 }`}>
-                                                {p.label}
+                                                <T text={p.label} />
                                             </button>
                                         ))}
                                     </div>
@@ -242,7 +249,7 @@ const WeekPlanner = () => {
 
                                 {day.kind === 'sightseeing' ? (
                                     <select
-                                        aria-label='Sightseeing idea'
+                                        aria-label={translate('Sightseeing idea')}
                                         value={day.trip}
                                         onChange={(e) =>
                                             setDay(index, { kind: 'sightseeing', trip: e.target.value as SightseeingTripId })
@@ -250,7 +257,7 @@ const WeekPlanner = () => {
                                         className='w-full rounded border border-[#14382a]/10 bg-[#f8f5ee] px-2 py-1.5 text-[0.75rem] text-slate-600 outline-none'>
                                         {sightseeingTrips.map((trip) => (
                                             <option key={trip.id} value={trip.id}>
-                                                {trip.name}
+                                                <T text={trip.name} />
                                             </option>
                                         ))}
                                     </select>
@@ -262,17 +269,17 @@ const WeekPlanner = () => {
                                             <span className='font-semibold text-[#14382a] tabular-nums'>
                                                 <Price thb={pkg.perGolfer[groupSize - 1]} />
                                             </span>{' '}
-                                            p.p.
+                                            <T text="p.p." />
                                         </>
                                     ) : day.kind === 'sightseeing' ? (
                                         <>
                                             <span className='font-semibold text-[#14382a] tabular-nums'>
                                                 <Price thb={getTrip(day.trip).price} />
                                             </span>{' '}
-                                            per car
+                                            <T text="per car" />
                                         </>
                                     ) : (
-                                        'Relax'
+                                        <T text="Relax" />
                                     )}
                                 </p>
                             </div>
@@ -284,7 +291,7 @@ const WeekPlanner = () => {
             {/* Summary */}
             <div className='mt-6 grid overflow-hidden rounded-md border border-white/15 bg-[#10291f]/90 text-white backdrop-blur-md lg:grid-cols-[1.3fr_0.7fr]'>
                 <div className='p-6 sm:p-8'>
-                    <h3 className='travel-display text-3xl'>Your week</h3>
+                    <h3 className='travel-display text-3xl'><T text="Your week" /></h3>
                     <ul className='mt-4 divide-y divide-white/10 text-sm'>
                         {summary.rows.map((r) => {
                             const { top, bottom } = dayLabel(r.index);
@@ -296,10 +303,10 @@ const WeekPlanner = () => {
                                     </span>
                                     <span className='flex-1 text-white/85'>
                                         {r.course && r.pkg
-                                            ? `${r.course.name}${r.course.packages.length > 1 ? ` · ${r.pkg.label}` : ''}`
+                                            ? `${r.course.name}${r.course.packages.length > 1 ? ` · ${translate(r.pkg.label)}` : ''}`
                                             : r.day.kind === 'sightseeing'
-                                              ? getTrip(r.day.trip).name
-                                              : 'Free day'}
+                                              ? translate(getTrip(r.day.trip).name)
+                                              : translate('Free day')}
                                     </span>
                                     <span className='text-right text-white/70 tabular-nums'>
                                         {r.total ? <Price thb={r.total} /> : '—'}
@@ -313,24 +320,23 @@ const WeekPlanner = () => {
                 <div className='flex flex-col justify-between gap-6 border-t border-white/10 bg-white/[0.04] p-6 sm:p-8 lg:border-t-0 lg:border-l'>
                     <div>
                         <p className='text-sm text-white/70'>
-                            {summary.rounds} {summary.rounds === 1 ? 'round' : 'rounds'} · {summary.trips}{' '}
-                            {summary.trips === 1 ? 'day trip' : 'day trips'} · {groupSize} {groupSize === 1 ? 'golfer' : 'golfers'}
+                            {summary.rounds} <T text={summary.rounds === 1 ? 'round' : 'rounds'} /> · {summary.trips}{' '}
+                            <T text={summary.trips === 1 ? 'day trip' : 'day trips'} /> · {groupSize} <T text={groupSize === 1 ? 'golfer' : 'golfers'} />
                         </p>
                         <p className='travel-display mt-3 text-5xl leading-none text-[#e2c886]'><Price thb={summary.total} /></p>
-                        <p className='mt-2 text-sm text-white/70'>group total</p>
+                        <p className='mt-2 text-sm text-white/70'><T text="group total" /></p>
                         <p className='mt-4 text-lg text-white tabular-nums'>
-                            <Price thb={summary.perGolfer} /> <span className='text-sm text-white/60'>per person</span>
+                            <Price thb={summary.perGolfer} /> <span className='text-sm text-white/60'><T text="per person" /></span>
                         </p>
                         <dl className='mt-4 grid grid-cols-2 gap-2 border-t border-white/10 pt-4 text-sm'>
-                            <dt className='text-white/60'>Golf</dt>
+                            <dt className='text-white/60'><T text="Golf" /></dt>
                             <dd className='text-right tabular-nums'><Price thb={summary.golfTotal} /></dd>
-                            <dt className='text-white/60'>Day trips</dt>
+                            <dt className='text-white/60'><T text="Day trips" /></dt>
                             <dd className='text-right tabular-nums'><Price thb={summary.tripsTotal} /></dd>
                         </dl>
                         <p className='mt-4 text-xs leading-5 text-white/50'>
-                            Golf includes green fees and hotel transfers (carts where included). Day trips are a private car and
-                            driver for your group; entrance fees, food and hotels are not included.
-                            {summary.hasProposed ? ' Some prices are still being confirmed.' : ''}
+                            <T text="Golf includes green fees and hotel transfers (carts where included). Day trips are a private car and driver for your group; entrance fees, food and hotels are not included." />
+                            {summary.hasProposed ? <> <T text="Some prices are still being confirmed." /></> : null}
                         </p>
                     </div>
                     <Link
@@ -341,7 +347,7 @@ const WeekPlanner = () => {
                         className={`btn-lux-gold inline-flex items-center justify-center gap-2 ${
                             summary.rounds === 0 ? 'pointer-events-none opacity-40' : ''
                         }`}>
-                        Send my week on WhatsApp
+                        <T text="Send my week on WhatsApp" />
                         <ArrowUpRight className='size-3.5' />
                     </Link>
                 </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { T, useLanguage } from '@/app/language';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
@@ -15,13 +16,14 @@ const ViewPlan = ({ small = false }: { small?: boolean }) => (
         className={`inline-flex w-fit items-center gap-1.5 font-semibold tracking-[0.2em] text-white/85 uppercase transition group-hover:text-white ${
             small ? 'text-[0.58rem]' : 'text-[0.62rem]'
         }`}>
-        View day plan
+        <T text="View day plan" />
         <ArrowRight className='size-3 transition group-hover:translate-x-0.5' />
     </span>
 );
 
 /** "Between rounds" day-trip cards; clicking a card opens its day plan in a modal. */
 const SightseeingTrips = () => {
+    const { translate } = useLanguage();
     const [open, setOpen] = useState<Trip | null>(null);
     const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -53,15 +55,15 @@ const SightseeingTrips = () => {
                             className='absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 group-hover:scale-105'
                         />
                         <div className='absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,28,20,0)_40%,rgba(10,28,20,0.85)_100%)]' />
-                        <h3 className='travel-display text-3xl'>{item.name}</h3>
-                        <p className='mt-2 text-sm text-white/75'>{item.text}</p>
+                        <h3 className='travel-display text-3xl'><T text={item.name} /></h3>
+                        <p className='mt-2 text-sm text-white/75'><T text={item.text} /></p>
                         <div className='mt-4 grid gap-2 border-t border-white/25 pt-3'>
                             <p className='text-sm text-white/80'>
-                                From{' '}
+                                <T text="From" />{' '}
                                 <span className='travel-display text-2xl text-[#e2c886]'>
                                     <Price thb={item.price} />
                                 </span>{' '}
-                                per car
+                                <T text="per car" />
                             </p>
                             <ViewPlan />
                         </div>
@@ -84,15 +86,15 @@ const SightseeingTrips = () => {
                             className='absolute inset-0 -z-10 h-full w-full object-cover transition duration-700 group-hover:scale-105'
                         />
                         <div className='absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,28,20,0.15)_0%,rgba(10,28,20,0.9)_75%)]' />
-                        <h3 className='travel-display text-2xl leading-tight'>{item.name}</h3>
-                        <p className='mt-1 text-xs text-white/75'>{item.text}</p>
+                        <h3 className='travel-display text-2xl leading-tight'><T text={item.name} /></h3>
+                        <p className='mt-1 text-xs text-white/75'><T text={item.text} /></p>
                         <div className='mt-3 grid gap-1.5'>
                             <p className='text-xs text-white/80'>
-                                From{' '}
+                                <T text="From" />{' '}
                                 <span className='travel-display text-xl text-[#e2c886]'>
                                     <Price thb={item.price} />
                                 </span>{' '}
-                                per car
+                                <T text="per car" />
                             </p>
                             <ViewPlan small />
                         </div>
@@ -118,35 +120,35 @@ const SightseeingTrips = () => {
                             <button
                                 type='button'
                                 onClick={() => setOpen(null)}
-                                aria-label='Close'
+                                aria-label={translate('Close')}
                                 className='absolute top-4 right-4 flex size-9 items-center justify-center rounded-full bg-white/90 text-[#14382a] transition hover:bg-white'>
                                 <X className='size-4' />
                             </button>
                             <div className='absolute inset-x-0 bottom-0 p-6 text-white sm:p-8'>
                                 <h3 id='trip-dialog-title' className='travel-display text-4xl leading-none sm:text-5xl'>
-                                    {open.name}
+                                    <T text={open.name} />
                                 </h3>
                                 <p className='mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-white/80'>
                                     <span className='inline-flex items-center gap-1.5'>
                                         <Clock className='size-3.5' />
-                                        {open.duration}
+                                        <T text={open.duration} />
                                     </span>
                                     <span>
-                                        From{' '}
+                                        <T text="From" />{' '}
                                         <span className='font-semibold text-[#e2c886]'>
                                             <Price thb={open.price} />
                                         </span>{' '}
-                                        per car
+                                        <T text="per car" />
                                     </span>
                                 </p>
                             </div>
                         </div>
 
                         <div className='p-6 sm:p-8'>
-                            <p className='text-base text-slate-600'>{open.text}</p>
+                            <p className='text-base text-slate-600'><T text={open.text} /></p>
 
                             <p className='mt-7 text-[0.62rem] font-semibold tracking-[0.24em] text-[#9a7b3c] uppercase'>
-                                Your day
+                                <T text="Your day" />
                             </p>
                             <ol className='mt-4 grid'>
                                 {open.plan.map((stop, i) => (
@@ -161,16 +163,15 @@ const SightseeingTrips = () => {
                                                     {stop.time}
                                                 </p>
                                             ) : null}
-                                            <p className='travel-display text-xl leading-snug text-[#14382a]'>{stop.title}</p>
-                                            <p className='mt-0.5 text-sm text-slate-600'>{stop.text}</p>
+                                            <p className='travel-display text-xl leading-snug text-[#14382a]'><T text={stop.title} /></p>
+                                            <p className='mt-0.5 text-sm text-slate-600'><T text={stop.text} /></p>
                                         </div>
                                     </li>
                                 ))}
                             </ol>
 
                             <p className='mt-7 rounded-md bg-[#efe9dc] px-4 py-3 text-xs leading-5 text-slate-600'>
-                                Private car and driver for your group, with hotel pickup and drop-off. The route is flexible — tell us
-                                what you’d like to see.
+                                <T text="Private car and driver for your group, with hotel pickup and drop-off. The route is flexible — tell us what you’d like to see." />
                             </p>
 
                             <div className='mt-6 flex flex-col gap-3 sm:flex-row'>
@@ -181,14 +182,14 @@ const SightseeingTrips = () => {
                                     target='_blank'
                                     rel='noopener noreferrer'
                                     className='btn-lux-gold inline-flex items-center justify-center gap-2'>
-                                    Ask about this trip
+                                    <T text="Ask about this trip" />
                                     <ArrowUpRight className='size-3.5' />
                                 </Link>
                                 <a
                                     href='#plan-your-week'
                                     onClick={() => setOpen(null)}
                                     className='btn-lux-ghost inline-flex items-center justify-center gap-2'>
-                                    Add to my week
+                                    <T text="Add to my week" />
                                 </a>
                             </div>
                         </div>

@@ -1,3 +1,4 @@
+import { T } from '@/app/language';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -34,18 +35,18 @@ const GolfHolidaysPage = () => {
             <PageHero
                 title={
                     <>
-                        Golf holidays <span className='text-[#e2c886] italic'>in Northern Thailand</span>
+                        <T text="Golf holidays" />{' '}<span className='text-[#e2c886] italic'><T text="in Northern Thailand" /></span>
                     </>
                 }
                 subtitle='A week of golf in the mountains, with days out in between.'
                 image='/images/golf/highlands/cover.webp'>
                 <div className='flex flex-col gap-3 sm:flex-row'>
                     <Link href='#packages' className='btn-lux-gold inline-flex items-center justify-center gap-2'>
-                        See packages
+                        <T text="See packages" />
                         <ArrowRight className='size-3.5' />
                     </Link>
                     <Link href='#plan-your-week' className='btn-lux-ghost-light inline-flex items-center justify-center gap-2'>
-                        Plan your own week
+                        <T text="Plan your own week" />
                     </Link>
                 </div>
             </PageHero>
@@ -63,8 +64,8 @@ const GolfHolidaysPage = () => {
                                 <Icon className='size-[1.1rem]' strokeWidth={1.5} />
                             </span>
                             <div>
-                                <p className='travel-display text-xl leading-tight text-[#14382a]'>{title}</p>
-                                <p className='mt-0.5 text-xs text-slate-500'>{text}</p>
+                                <p className='travel-display text-xl leading-tight text-[#14382a]'><T text={title} /></p>
+                                <p className='mt-0.5 text-xs text-slate-500'><T text={text} /></p>
                             </div>
                         </li>
                     ))}
@@ -75,7 +76,7 @@ const GolfHolidaysPage = () => {
             <section id='packages' className='leaf-overlay relative scroll-mt-20 py-20 sm:py-24' style={beigeSection}>
                 <div className='mx-auto max-w-[90rem] px-5 sm:px-6 lg:px-8'>
                     <h2 data-reveal className='travel-display mb-10 text-center text-[2.6rem] leading-tight text-[#14382a] sm:text-[3.4rem]'>
-                        Choose <span className='italic'>your week of golf</span>
+                        <T text="Choose" />{' '}<span className='italic'><T text="your week of golf" /></span>
                     </h2>
                     <HolidayPackages />
                 </div>
@@ -88,9 +89,9 @@ const GolfHolidaysPage = () => {
                 <div className='mx-auto max-w-[90rem] px-5 sm:px-6 lg:px-8'>
                     <div data-reveal className='mx-auto mb-10 max-w-2xl text-center text-white'>
                         <h2 className='travel-display text-[2.6rem] leading-tight sm:text-[3.4rem]'>
-                            Or plan <span className='text-[#e2c886] italic'>your own week</span>
+                            <T text="Or plan" />{' '}<span className='text-[#e2c886] italic'><T text="your own week" /></span>
                         </h2>
-                        <p className='mt-3 text-base text-white/75'>Choose a course or a day off for each day.</p>
+                        <p className='mt-3 text-base text-white/75'><T text="Choose a course or a day off for each day." /></p>
                     </div>
                     <div data-reveal='soft-scale'>
                         <WeekPlanner />
@@ -102,9 +103,9 @@ const GolfHolidaysPage = () => {
             <section className='leaf-overlay relative border-t border-[#14382a]/8 py-20 sm:py-24' style={patternedLight}>
                 <div className='mx-auto max-w-[90rem] px-5 text-white sm:px-6 lg:px-8'>
                     <h2 data-reveal='text-left' className='travel-display text-[2.6rem] leading-tight text-[#14382a] sm:text-[3.4rem]'>
-                        Between <span className='italic'>rounds</span>
+                        <T text="Between" />{' '}<span className='italic'><T text="rounds" /></span>
                     </h2>
-                    <p data-reveal='text-left' style={{ transitionDelay: '100ms' }} className='mt-3 text-base text-slate-600'>Private day trips with our own drivers — price per car for your group.</p>
+                    <p data-reveal='text-left' style={{ transitionDelay: '100ms' }} className='mt-3 text-base text-slate-600'><T text="Private day trips with our own drivers — price per car for your group." /></p>
                     <SightseeingTrips />
                 </div>
             </section>
@@ -116,14 +117,14 @@ const GolfHolidaysPage = () => {
                 <div className='absolute inset-0 -z-10 bg-[#0f2a1f]/70' />
                 <div data-reveal='soft-scale' className='mx-auto max-w-3xl px-5 text-center text-white sm:px-6'>
                     <h2 className='travel-display text-[2.6rem] leading-tight sm:text-6xl'>
-                        Two weeks? Bigger group? <span className='text-[#e2c886] italic'>We’ll plan it.</span>
+                        <T text="Two weeks? Bigger group?" />{' '}<span className='text-[#e2c886] italic'><T text="We’ll plan it." /></span>
                     </h2>
                     <Link
                         href={holidayLink}
                         target='_blank'
                         rel='noopener noreferrer'
                         className='btn-lux-gold mt-9 inline-flex items-center justify-center gap-2'>
-                        Plan my golf holiday
+                        <T text="Plan my golf holiday" />
                         <ArrowUpRight className='size-3.5' />
                     </Link>
                 </div>

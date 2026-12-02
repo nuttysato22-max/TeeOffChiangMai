@@ -1,9 +1,11 @@
 'use client';
 
+import { T, useLanguage } from '@/app/language';
 import Link from 'next/link';
 
 import { ArrowRight, ArrowUpRight, CalendarCheck, CarFront, Flag, MapPinned, MessageCircle, Users } from 'lucide-react';
 
+import BrandLogo from '@/app/BrandLogo';
 import CourseImage from '@/app/CourseImage';
 import PackageCards from '@/app/PackageCards';
 import GoogleReviewsBanner from '@/app/GoogleReviewsBanner';
@@ -56,6 +58,7 @@ const shortSteps = [
 ]
 
 const HomePage = () => {
+    const { translate } = useLanguage();
 
     return (
         <main id='top' className='bg-[#f8f5ee] text-slate-900'>
@@ -77,30 +80,24 @@ const HomePage = () => {
                 <div className='absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(10,28,20,0.25)_0%,rgba(10,28,20,0.55)_70%),linear-gradient(180deg,rgba(10,28,20,0.55)_0%,rgba(10,28,20,0.1)_35%,rgba(10,28,20,0.35)_70%,rgba(10,28,20,0.85)_100%)]' />
 
                 <div className='mx-auto flex w-full max-w-[90rem] flex-1 flex-col items-center justify-center px-5 pt-28 pb-10 text-center text-white sm:px-6 lg:px-8'>
-                    <img
-                        src='/images/brand/logo-stacked-light.webp'
-                        alt='Tee Off Chiang Mai'
-                        width={494}
-                        height={400}
-                        className='h-32 w-auto drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)] sm:h-44 lg:h-52'
-                    />
+                    <BrandLogo className='size-32 drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)] sm:size-44 lg:size-52' />
                     <h1 className='travel-display mt-6 text-[clamp(2.1rem,9.2vw,5.75rem)] leading-[0.95] whitespace-nowrap sm:mt-8'>
-                        Play golf in <span className='text-[#e2c886] italic'>Chiang Mai</span>
+                        <T text="Play golf in" />{' '}<span className='text-[#e2c886] italic'><T text="Chiang Mai" /></span>
                     </h1>
                     <div className='mt-5 flex items-center gap-3 text-[#e2c886]/80 sm:gap-4'>
                         <span className='h-px w-4 bg-current sm:w-10' />
                         <p className='text-[0.6rem] font-semibold tracking-[0.16em] whitespace-nowrap uppercase sm:text-[0.68rem] sm:tracking-[0.3em]'>
-                            Tee times · Transfers · Sightseeing
+                            <T text="Tee times · Transfers · Sightseeing" />
                         </p>
                         <span className='h-px w-4 bg-current sm:w-10' />
                     </div>
                     <div className='mt-8 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row'>
                         <Link href='/golf-holidays' className='btn-lux-gold inline-flex items-center justify-center gap-2'>
-                            Explore Golf Holidays
+                            <T text="Explore Golf Holidays" />
                             <ArrowRight className='size-3.5' />
                         </Link>
                         <Link href='/golf-tours' className='btn-lux-ivory inline-flex items-center justify-center gap-2'>
-                            Book a Golf Day
+                            <T text="Book a Golf Day" />
                             <ArrowRight className='size-3.5' />
                         </Link>
                     </div>
@@ -112,7 +109,7 @@ const HomePage = () => {
                         {heroUsps.map(({ label, icon: Icon }) => (
                             <li key={label} className='flex items-center gap-2.5 lg:justify-center'>
                                 <Icon className='size-4 flex-none text-[#e2c886]' strokeWidth={1.5} />
-                                <span className='text-[0.72rem] text-white/85 sm:text-sm'>{label}</span>
+                                <span className='text-[0.72rem] text-white/85 sm:text-sm'><T text={label} /></span>
                             </li>
                         ))}
                     </ul>
@@ -125,25 +122,25 @@ const HomePage = () => {
                     <div className='flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between'>
                         <div data-reveal='text-left' className='max-w-2xl'>
                             <h2 className='travel-display text-[2.6rem] leading-tight text-[#14382a] sm:text-[3.6rem]'>
-                                Golf holidays <span className='italic'>in Northern Thailand</span>
+                                <T text="Golf holidays" />{' '}<span className='italic'><T text="in Northern Thailand" /></span>
                             </h2>
                             <p className='mt-4 text-base text-slate-600'>
-                                A week of golf with sightseeing days in between. Choose 2, 3 or 4 rounds.
+                                <T text="A week of golf with sightseeing days in between. Choose 2, 3 or 4 rounds." />
                             </p>
                         </div>
                         <Link href='/golf-holidays#packages' className='btn-lux-ghost inline-flex w-fit items-center gap-2'>
-                            All packages
+                            <T text="All packages" />
                             <ArrowRight className='size-3.5' />
                         </Link>
                     </div>
 
                     <PackageCards className='mt-12' />
                     <div className='mt-8 flex flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left'>
-                        <p className='text-xs text-slate-500'>Golf price per golfer, group of 4. Also 2× or 4× golf per week.</p>
+                        <p className='text-xs text-slate-500'><T text="Golf price per golfer, group of 4. Also 2× or 4× golf per week." /></p>
                         <Link
                             href='/golf-holidays#plan-your-week'
                             className='inline-flex items-center gap-2 border-b border-[#c9a85a]/70 pb-1 text-[0.7rem] font-semibold tracking-[0.2em] text-[#14382a] uppercase'>
-                            Or plan your own week
+                            <T text="Or plan your own week" />
                             <ArrowRight className='size-3.5' />
                         </Link>
                     </div>
@@ -157,15 +154,15 @@ const HomePage = () => {
                 <div className='mx-auto max-w-[90rem] px-5 sm:px-6 lg:px-8'>
                     <div data-reveal='soft-scale' className='mx-auto max-w-2xl text-center text-white'>
                         <h2 className='travel-display text-[2.6rem] leading-tight sm:text-[3.4rem]'>
-                            Or plan <span className='text-[#e2c886] italic'>your own week</span>
+                            <T text="Or plan" />{' '}<span className='text-[#e2c886] italic'><T text="your own week" /></span>
                         </h2>
                         <p className='mt-3 text-base text-white/75'>
-                            Pick a course or a day trip for each day and see your price straight away.
+                            <T text="Pick a course or a day trip for each day and see your price straight away." />
                         </p>
                         <Link
                             href='/golf-holidays#plan-your-week'
                             className='btn-lux-gold mt-8 inline-flex items-center justify-center gap-2'>
-                            Open the week planner
+                            <T text="Open the week planner" />
                             <ArrowRight className='size-3.5' />
                         </Link>
                     </div>
@@ -173,7 +170,7 @@ const HomePage = () => {
             </section>
 
             {/* 6. Course photo strip */}
-            <section aria-label='Golf course photos' className='overflow-hidden bg-[#0f2a1f]'>
+            <section aria-label={translate('Golf course photos')} className='overflow-hidden bg-[#0f2a1f]'>
                 <div className='chiang-mai-marquee flex w-max'>
                     {[...courseMarquee, ...courseMarquee].map((image, index) => (
                         <img
@@ -191,7 +188,7 @@ const HomePage = () => {
             <section className='leaf-overlay relative border-t border-[#14382a]/8 py-14 sm:py-16' style={patternedLight}>
                 <div className='mx-auto grid max-w-[90rem] gap-10 px-5 sm:px-6 lg:grid-cols-[0.8fr_2.2fr] lg:items-center lg:px-8'>
                     <h2 data-reveal='text-left' className='travel-display text-[2.2rem] leading-tight text-[#14382a] sm:text-[2.6rem]'>
-                        Three steps <span className='italic'>to the first tee</span>
+                        <T text="Three steps" />{' '}<span className='italic'><T text="to the first tee" /></span>
                     </h2>
                     <ol className='grid gap-8 sm:grid-cols-3 sm:gap-6'>
                         {shortSteps.map(({ title, text, icon: Icon }, index) => (
@@ -205,9 +202,9 @@ const HomePage = () => {
                                 </span>
                                 <div>
                                     <h3 className='travel-display text-xl leading-tight text-[#14382a]'>
-                                        {title}
+                                        <T text={title} />
                                     </h3>
-                                    <p className='mt-1 text-sm text-slate-600'>{text}</p>
+                                    <p className='mt-1 text-sm text-slate-600'><T text={text} /></p>
                                 </div>
                             </li>
                         ))}
@@ -228,10 +225,10 @@ const HomePage = () => {
                 <div className='flex items-center px-5 py-16 sm:px-10 lg:px-16 lg:py-20'>
                     <div data-reveal='text-right' className='max-w-lg'>
                         <h2 className='travel-display text-[2.6rem] leading-[1.05] sm:text-[3.4rem]'>
-                            We handle the booking. <span className='text-[#e2c886] italic'>You play the round.</span>
+                            <T text="We handle the booking." />{' '}<span className='text-[#e2c886] italic'><T text="You play the round." /></span>
                         </h2>
                         <p className='mt-5 text-base text-white/70'>
-                            Five years of private tours in Northern Thailand — now for golfers.
+                            <T text="Five years of private tours in Northern Thailand — now for golfers." />
                         </p>
                         <ul className='mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2'>
                             {services.map(({ title, icon: Icon }, index) => (
@@ -243,14 +240,14 @@ const HomePage = () => {
                                     <span className='flex size-11 flex-none items-center justify-center rounded-full border border-[#c9a85a]/60 text-[#e2c886]'>
                                         <Icon className='size-[1.1rem]' strokeWidth={1.5} />
                                     </span>
-                                    <span className='travel-display text-xl leading-snug'>{title}</span>
+                                    <span className='travel-display text-xl leading-snug'><T text={title} /></span>
                                 </li>
                             ))}
                         </ul>
                         <Link
                             href='/why-choose-us'
                             className='mt-10 inline-flex items-center gap-2 border-b border-[#e2c886]/60 pb-1 text-[0.7rem] font-semibold tracking-[0.2em] text-white/85 uppercase transition hover:border-white hover:text-white'>
-                            About us
+                            <T text="About us" />
                             <ArrowRight className='size-3.5' />
                         </Link>
                     </div>
@@ -263,12 +260,12 @@ const HomePage = () => {
                     <div className='flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between'>
                         <div data-reveal='text-left'>
                             <h2 className='travel-display text-[2.4rem] leading-tight text-[#14382a] sm:text-5xl'>
-                                The courses <span className='italic'>in your packages</span>
+                                <T text="The courses" />{' '}<span className='italic'><T text="in your packages" /></span>
                             </h2>
-                            <p className='mt-3 text-base text-slate-600'>Only here for one round? Book a single golf day.</p>
+                            <p className='mt-3 text-base text-slate-600'><T text="Only here for one round? Book a single golf day." /></p>
                         </div>
                         <Link href='/golf-tours' className='btn-lux-ghost inline-flex w-fit items-center gap-2'>
-                            Golf days
+                            <T text="Golf days" />
                             <ArrowRight className='size-3.5' />
                         </Link>
                     </div>
@@ -301,10 +298,10 @@ const HomePage = () => {
                     <div className='mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between'>
                         <div data-reveal='text-left' className='max-w-2xl'>
                             <h2 className='travel-display text-[2.4rem] leading-tight text-[#14382a] sm:text-5xl'>
-                                From the team behind <span className='italic'>Chiang Mai Driver by May</span>
+                                <T text="From the team behind" />{' '}<span className='italic'><T text="Chiang Mai Driver by May" /></span>
                             </h2>
                             <p className='mt-3 text-base text-slate-600'>
-                                Five years of private tours in Northern Thailand. Here’s what their guests say on Google.
+                                <T text="Five years of private tours in Northern Thailand. Here’s what their guests say on Google." />
                             </p>
                         </div>
                         <Link
@@ -312,7 +309,7 @@ const HomePage = () => {
                             target='_blank'
                             rel='noopener noreferrer'
                             className='btn-lux-ghost inline-flex w-fit items-center gap-2'>
-                            Explore Chiang Mai Driver by May
+                            <T text="Explore Chiang Mai Driver by May" />
                             <ArrowUpRight className='size-3.5' />
                         </Link>
                     </div>
@@ -328,12 +325,12 @@ const HomePage = () => {
                 <div className='mx-auto max-w-3xl px-5 sm:px-6 lg:px-8'>
                     <div data-reveal='soft-scale' className='text-center text-white'>
                         <h2 className='travel-display text-[2.8rem] leading-tight sm:text-7xl'>
-                            Ready to <span className='text-[#e2c886] italic'>tee off?</span>
+                            <T text="Ready to" />{' '}<span className='text-[#e2c886] italic'><T text="tee off?" /></span>
                         </h2>
                         <div className='mt-9 flex flex-col justify-center gap-3 sm:flex-row'>
                             <Button asChild size='lg' className='btn-lux-gold'>
                                 <Link href={bookingLink} target='_blank' rel='noopener noreferrer'>
-                                    Book on WhatsApp
+                                    <T text="Book on WhatsApp" />
                                     <ArrowRight className='size-3.5' />
                                 </Link>
                             </Button>
@@ -342,7 +339,7 @@ const HomePage = () => {
                                 size='lg'
                                 variant='outline'
                                 className='btn-lux-ghost-light'>
-                                <Link href='/golf-holidays'>Explore Golf Holidays</Link>
+                                <Link href='/golf-holidays'><T text="Explore Golf Holidays" /></Link>
                             </Button>
                         </div>
                     </div>

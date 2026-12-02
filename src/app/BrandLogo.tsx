@@ -1,18 +1,13 @@
-type BrandLogoProps = {
-    variant?: 'dark' | 'light';
-    size?: 'sm' | 'md' | 'lg';
-};
+import Image from 'next/image';
 
-const heights = { sm: 'h-9', md: 'h-11', lg: 'h-14' } as const;
-
-/** Tee Off Chiang Mai logo. `light` = white text (on dark/photo backgrounds), `dark` = green text (on ivory). */
-const BrandLogo = ({ variant = 'dark', size = 'md' }: BrandLogoProps) => (
-    <img
-        src={variant === 'light' ? '/images/brand/logo-long-light.webp' : '/images/brand/logo-long-dark.webp'}
+const BrandLogo = ({ className }: { className: string }) => (
+    <Image
+        src='/images/brand/tee-off-chiang-mai-logo.webp'
         alt='Tee Off Chiang Mai'
-        width={874}
-        height={180}
-        className={`${heights[size]} w-auto`}
+        width={512}
+        height={512}
+        unoptimized
+        className={className}
     />
 );
 

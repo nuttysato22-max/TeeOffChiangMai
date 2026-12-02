@@ -1,3 +1,4 @@
+import { T } from '@/app/language';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -24,9 +25,9 @@ const FaqPage = () => {
             <PageHero
                 title={
                     <>
-                        Good to know
+                        <T text="Good to know" />
                         <br />
-                        <span className='text-[#e2c886] italic'>before you tee off</span>
+                        <span className='text-[#e2c886] italic'><T text="before you tee off" /></span>
                     </>
                 }
                 subtitle='Golf days, golf holidays and booking — the questions we hear most.'
@@ -44,7 +45,7 @@ const FaqPage = () => {
                                         <a
                                             href={`#${slug(group.title)}`}
                                             className='-ml-px block border-l border-transparent py-2 pl-5 text-[0.7rem] font-semibold tracking-[0.2em] text-[#14382a]/60 uppercase transition hover:border-[#c9a85a] hover:text-[#14382a]'>
-                                            {group.title}
+                                            <T text={group.title} />
                                         </a>
                                     </li>
                                 ))}
@@ -60,15 +61,15 @@ const FaqPage = () => {
                             />
                             <div className='p-6'>
                                 <p className='travel-display text-3xl leading-tight'>
-                                    Still have a <span className='text-[#e2c886] italic'>question?</span>
+                                    <T text="Still have a" />{' '}<span className='text-[#e2c886] italic'><T text="question?" /></span>
                                 </p>
-                                <p className='mt-2 text-sm text-white/70'>Message us — we’re happy to help you plan.</p>
+                                <p className='mt-2 text-sm text-white/70'><T text="Message us — we’re happy to help you plan." /></p>
                                 <Link
                                     href={bookingLink}
                                     target='_blank'
                                     rel='noopener noreferrer'
                                     className='btn-lux-gold mt-6 inline-flex w-full items-center justify-center gap-2'>
-                                    Ask on WhatsApp
+                                    <T text="Ask on WhatsApp" />
                                     <ArrowUpRight className='size-3.5' />
                                 </Link>
                                 <a
@@ -86,7 +87,7 @@ const FaqPage = () => {
                         {faqGroups.map((group, groupIndex) => (
                             <div key={group.title} id={slug(group.title)} className='scroll-mt-28'>
                                 <h2 data-reveal className='travel-display text-[2.2rem] leading-tight text-[#14382a] sm:text-[2.6rem]'>
-                                    {group.title}
+                                    <T text={group.title} />
                                 </h2>
                                 <div className='mt-5 border-t border-[#14382a]/15'>
                                     {group.items.map((faq, index) => (
@@ -98,13 +99,13 @@ const FaqPage = () => {
                                             className='group border-b border-[#14382a]/15'>
                                             <summary className='flex cursor-pointer list-none items-center justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden'>
                                                 <span className='travel-display text-xl leading-snug text-[#14382a] transition group-hover:text-[#1f4c39] sm:text-[1.45rem]'>
-                                                    {faq.question}
+                                                    <T text={faq.question} />
                                                 </span>
                                                 <span className='flex size-8 flex-none items-center justify-center rounded-full border border-[#c9a85a]/70 text-[#14382a] transition duration-300 group-open:rotate-45 group-open:bg-[#14382a] group-open:text-white'>
                                                     <Plus className='size-3.5' />
                                                 </span>
                                             </summary>
-                                            <p className='max-w-2xl pb-6 text-[0.95rem] leading-7 text-slate-600'>{faq.answer}</p>
+                                            <p className='max-w-2xl pb-6 text-[0.95rem] leading-7 text-slate-600'><T text={faq.answer} /></p>
                                         </details>
                                     ))}
                                 </div>

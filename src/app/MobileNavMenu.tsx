@@ -1,5 +1,6 @@
 'use client';
 
+import { T, useLanguage } from '@/app/language';
 import { useState } from 'react';
 import Link from 'next/link';
 
@@ -21,13 +22,14 @@ type MobileNavMenuProps = {
 
 const MobileNavMenu = ({ menuAlign = 'right', light = false }: MobileNavMenuProps) => {
     const [isOpen, setIsOpen] = useState(false);
+    const { translate } = useLanguage();
     const Icon = isOpen ? X : Menu;
 
     return (
         <div className='relative'>
             <button
                 type='button'
-                aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-label={translate(isOpen ? 'Close navigation menu' : 'Open navigation menu')}
                 aria-expanded={isOpen}
                 aria-controls='mobile-site-menu'
                 onClick={() => setIsOpen((current) => !current)}
@@ -42,7 +44,7 @@ const MobileNavMenu = ({ menuAlign = 'right', light = false }: MobileNavMenuProp
                         menuAlign === 'left' ? 'left-0' : 'right-0'
                     }`}>
                     <div className='flex items-center justify-between border-b border-[#14382a]/10 px-4 pt-2 pb-3'>
-                        <span className='text-[0.62rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'>Currency</span>
+                        <span className='text-[0.62rem] font-semibold tracking-[0.2em] text-slate-500 uppercase'><T text="Currency" /></span>
                         <CurrencySelector />
                     </div>
                     <div className='mt-1 grid gap-1'>
@@ -58,7 +60,7 @@ const MobileNavMenu = ({ menuAlign = 'right', light = false }: MobileNavMenuProp
                                         ? 'mt-1 bg-[#14382a] text-center text-[#f6efe0] hover:bg-[#1f4c39]'
                                         : 'text-[#14382a] hover:bg-[#efe9dc]'
                                 }`}>
-                                {item.label}
+                                <T text={item.label} />
                             </Link>
                         ))}
                     </div>

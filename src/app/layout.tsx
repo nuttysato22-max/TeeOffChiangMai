@@ -10,6 +10,7 @@ import '@/app/globals.css';
 import RevealEffects from '@/app/RevealEffects';
 import SmoothScroll from '@/app/SmoothScroll';
 import { CurrencyProvider } from '@/app/currency';
+import { LanguageProvider } from '@/app/language';
 import { Toaster } from '@/registry/new-york-v4/ui/sonner';
 
 const geistSans = localFont({
@@ -45,7 +46,9 @@ const Layout = ({ children }: Readonly<{ children: ReactNode }>) => {
                 <ThemeProvider attribute='class'>
                     <SmoothScroll />
                     <RevealEffects />
-                    <CurrencyProvider>{children}</CurrencyProvider>
+                    <LanguageProvider>
+                        <CurrencyProvider>{children}</CurrencyProvider>
+                    </LanguageProvider>
                     <Toaster />
                 </ThemeProvider>
             </body>

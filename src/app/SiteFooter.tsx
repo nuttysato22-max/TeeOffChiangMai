@@ -1,7 +1,9 @@
+import { T } from '@/app/language';
 import Link from 'next/link';
 
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
+import BrandLogo from '@/app/BrandLogo';
 import { bookingLink, golfCourses, holidayLink, holidayTiers } from '@/app/golf-data';
 import { navLinks } from '@/app/site-nav';
 
@@ -16,15 +18,9 @@ const SiteFooter = () => {
             {/* CTA strip */}
             <div className='mx-auto flex max-w-[90rem] flex-col gap-6 px-5 py-14 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8'>
                 <div className='flex items-center gap-6'>
-                    <img
-                        src='/images/brand/logo-stacked-light.webp'
-                        alt='Tee Off Chiang Mai'
-                        width={494}
-                        height={400}
-                        className='h-24 w-auto sm:h-28'
-                    />
+                    <BrandLogo className='size-24 shrink-0 sm:size-28' />
                     <p className='travel-display max-w-md text-3xl leading-tight sm:text-4xl'>
-                        Your round, <span className='text-[#e2c886] italic'>arranged.</span>
+                        <T text="Your round," />{' '}<span className='text-[#e2c886] italic'><T text="arranged." /></span>
                     </p>
                 </div>
                 <div className='flex flex-col gap-3 sm:flex-row'>
@@ -33,7 +29,7 @@ const SiteFooter = () => {
                         target='_blank'
                         rel='noopener noreferrer'
                         className='btn-lux-gold inline-flex items-center justify-center gap-2'>
-                        Plan my golf holiday
+                        <T text="Plan my golf holiday" />
                         <ArrowUpRight className='size-3.5' />
                     </Link>
                     <Link
@@ -41,7 +37,7 @@ const SiteFooter = () => {
                         target='_blank'
                         rel='noopener noreferrer'
                         className='btn-lux-ghost-light inline-flex items-center justify-center gap-2'>
-                        Book a round
+                        <T text="Book a round" />
                     </Link>
                 </div>
             </div>
@@ -49,32 +45,32 @@ const SiteFooter = () => {
             {/* Link columns */}
             <div className='mx-auto grid max-w-[90rem] gap-10 border-t border-white/10 px-5 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8'>
                 <div>
-                    <p className={columnTitle}>Explore</p>
+                    <p className={columnTitle}><T text="Explore" /></p>
                     <nav className='mt-5 grid gap-3'>
                         {navLinks.map((link) => (
                             <Link key={link.href} href={link.href} className={linkClass}>
-                                {link.label}
+                                <T text={link.label} />
                             </Link>
                         ))}
                     </nav>
                 </div>
 
                 <div>
-                    <p className={columnTitle}>Golf holidays</p>
+                    <p className={columnTitle}><T text="Golf holidays" /></p>
                     <nav className='mt-5 grid gap-3'>
                         {holidayTiers.map((tier) => (
                             <Link key={tier.id} href='/golf-holidays#packages' className={linkClass}>
-                                {tier.name} package
+                                <T text={tier.name} />{' '}<T text="package" />
                             </Link>
                         ))}
                         <Link href='/golf-holidays#plan-your-week' className={linkClass}>
-                            Plan your own week
+                            <T text="Plan your own week" />
                         </Link>
                     </nav>
                 </div>
 
                 <div>
-                    <p className={columnTitle}>Courses</p>
+                    <p className={columnTitle}><T text="Courses" /></p>
                     <nav className='mt-5 grid gap-3'>
                         {golfCourses.map((course) => (
                             <Link key={course.slug} href={`/golf-tours#${course.slug}`} className={linkClass}>
@@ -85,7 +81,7 @@ const SiteFooter = () => {
                 </div>
 
                 <div>
-                    <p className={columnTitle}>Contact</p>
+                    <p className={columnTitle}><T text="Contact" /></p>
                     <div className='mt-5 grid gap-4 text-sm text-white/70'>
                         <a
                             className='flex items-center gap-3 transition hover:text-white'
@@ -93,7 +89,7 @@ const SiteFooter = () => {
                             target='_blank'
                             rel='noopener noreferrer'>
                             <MessageCircle className='size-4 flex-none text-[#e2c886]' strokeWidth={1.5} />
-                            WhatsApp
+                            <T text="WhatsApp" />
                         </a>
                         <a className='flex items-center gap-3 transition hover:text-white' href='tel:+66931246329'>
                             <Phone className='size-4 flex-none text-[#e2c886]' strokeWidth={1.5} />
@@ -107,7 +103,7 @@ const SiteFooter = () => {
                         </a>
                         <p className='flex items-center gap-3'>
                             <MapPin className='size-4 flex-none text-[#e2c886]' strokeWidth={1.5} />
-                            Chiang Mai, Thailand
+                            <T text="Chiang Mai, Thailand" />
                         </p>
                     </div>
                 </div>
@@ -116,15 +112,15 @@ const SiteFooter = () => {
             {/* Big wordmark */}
             <div aria-hidden='true' className='pointer-events-none select-none overflow-hidden px-5 sm:px-6 lg:px-8'>
                 <p className='travel-display mx-auto max-w-[90rem] translate-y-[18%] text-center text-[min(12.5vw,9.4rem)] leading-[0.8] whitespace-nowrap text-white/[0.06]'>
-                    Tee Off <span className='italic'>Chiang Mai</span>
+                    <T text="Tee Off" />{' '}<span className='italic'><T text="Chiang Mai" /></span>
                 </p>
             </div>
 
             {/* Bottom bar */}
             <div className='relative border-t border-white/10'>
                 <div className='mx-auto flex max-w-[90rem] flex-col gap-2 px-5 py-6 text-xs text-white/45 sm:flex-row sm:justify-between sm:px-6 lg:px-8'>
-                    <p>© {new Date().getFullYear()} Tee Off Chiang Mai. Golf holidays and golf days in Northern Thailand.</p>
-                    <p>Operated by NORTHBOUND TRAVEL CO., LTD. · From the team behind Chiang Mai Driver by May.</p>
+                    <p>© {new Date().getFullYear()}<T text="Tee Off Chiang Mai. Golf holidays and golf days in Northern Thailand." /></p>
+                    <p><T text="Operated by NORTHBOUND TRAVEL CO., LTD. · From the team behind Chiang Mai Driver by May." /></p>
                 </div>
             </div>
         </footer>

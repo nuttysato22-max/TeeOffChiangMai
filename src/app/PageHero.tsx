@@ -1,3 +1,4 @@
+import { T } from '@/app/language';
 import type { ReactNode } from 'react';
 
 type PageHeroProps = {
@@ -16,7 +17,7 @@ const PageHero = ({ title, subtitle, image = '/images/golf/alpine/cover.webp', c
         <div className='mx-auto w-full max-w-[90rem] px-5 pb-14 sm:px-6 sm:pb-16 lg:px-8'>
             <div data-reveal='page-hero' className='max-w-3xl'>
                 <h1 className='travel-display text-[3rem] leading-[0.95] text-white sm:text-7xl'>{title}</h1>
-                {subtitle ? <p className='mt-5 max-w-2xl text-base text-white/82 sm:text-lg'>{subtitle}</p> : null}
+                {subtitle ? <p className='mt-5 max-w-2xl text-base text-white/82 sm:text-lg'><T text={subtitle} /></p> : null}
                 {children ? <div className='mt-8'>{children}</div> : null}
             </div>
         </div>

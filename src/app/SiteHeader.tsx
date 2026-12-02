@@ -1,5 +1,6 @@
 'use client';
 
+import { LanguageSelector, T, useLanguage } from '@/app/language';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -13,6 +14,7 @@ import { navLinks } from '@/app/site-nav';
 /** On the homepage the header floats transparently over the hero video until the visitor scrolls. */
 const SiteHeader = ({ overlay = false }: { overlay?: boolean }) => {
     const pathname = usePathname();
+    const { translate } = useLanguage();
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
@@ -34,18 +36,19 @@ const SiteHeader = ({ overlay = false }: { overlay?: boolean }) => {
                     : 'border-[#14382a]/8 bg-[rgba(248,245,238,0.92)] backdrop-blur-xl'
             }`}>
             <div className='mx-auto max-w-[90rem] px-5 py-3 sm:px-6 sm:py-4 lg:px-8'>
-                <div className='relative flex items-center justify-center md:hidden'>
-                    <div className='absolute right-0'>
-                        <MobileNavMenu light={transparent} />
-                    </div>
-                    <Link href='/' aria-label='Tee Off Chiang Mai home' className='flex items-center'>
-                        <BrandLogo size='sm' variant={transparent ? 'light' : 'dark'} />
+                <div className='grid grid-cols-[auto_1fr_auto] items-center gap-2 lg:hidden'>
+                    <Link href='/' aria-label={translate('Tee Off Chiang Mai home')} className='flex items-center'>
+                        <BrandLogo className='size-12' />
                     </Link>
+                    <div className='justify-self-center'>
+                        <LanguageSelector light={transparent} />
+                    </div>
+                    <MobileNavMenu light={transparent} />
                 </div>
 
-                <div className='hidden grid-cols-[auto_1fr_auto] items-center gap-6 md:grid'>
-                    <Link href='/' aria-label='Tee Off Chiang Mai home' className='flex items-center justify-self-start'>
-                        <BrandLogo size='md' variant={transparent ? 'light' : 'dark'} />
+                <div className='hidden grid-cols-[auto_1fr_auto] items-center gap-6 lg:grid'>
+                    <Link href='/' aria-label={translate('Tee Off Chiang Mai home')} className='flex items-center justify-self-start'>
+                        <BrandLogo className='size-12' />
                     </Link>
 
                     <nav className='flex items-center justify-center gap-4 xl:gap-7'>
@@ -61,20 +64,21 @@ const SiteHeader = ({ overlay = false }: { overlay?: boolean }) => {
                                             ? `text-white/85 hover:text-white ${active ? 'border-[#e2c886]' : 'border-transparent'}`
                                             : `text-[#14382a]/70 hover:text-[#14382a] ${active ? 'border-[#c9a85a] text-[#14382a]' : 'border-transparent'}`
                                     }`}>
-                                    {link.label}
+                                    <T text={link.label} />
                                 </Link>
                             );
                         })}
                     </nav>
 
                     <div className='flex items-center gap-3 justify-self-end'>
-                        <CurrencySelector light={transparent} className='hidden lg:inline-flex' />
+                        <CurrencySelector light={transparent} />
+                        <LanguageSelector light={transparent} />
                         <Link
                             href={holidayLink}
                             target='_blank'
                             rel='noopener noreferrer'
                             className={`${transparent ? 'btn-lux-ghost-light' : 'btn-lux'} inline-flex items-center`}>
-                            Plan my trip
+                            <T text="Plan my trip" />
                         </Link>
                     </div>
                 </div>

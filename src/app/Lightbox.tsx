@@ -1,5 +1,6 @@
 'use client';
 
+import { T, useLanguage } from '@/app/language';
 import { useEffect, useRef } from 'react';
 
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -19,6 +20,7 @@ const Lightbox = ({ shots, index, onChange, title }: Props) => {
     const ref = useRef<HTMLDialogElement>(null);
     const open = index !== null;
 
+    const { translate } = useLanguage();
     useEffect(() => {
         const dialog = ref.current;
         if (!dialog) return;
@@ -44,7 +46,7 @@ const Lightbox = ({ shots, index, onChange, title }: Props) => {
             onClick={(e) => {
                 if (e.target === e.currentTarget) onChange(null);
             }}
-            aria-label={title ? `${title} photos` : 'Photos'}
+            aria-label={title ? `${title} · ${translate('Photos')}` : translate('Photos')}
             className='m-0 h-[100dvh] max-h-none w-screen max-w-none bg-transparent p-0 backdrop:bg-[#07140e]/92'>
             {shot ? (
                 <div
@@ -59,7 +61,7 @@ const Lightbox = ({ shots, index, onChange, title }: Props) => {
                         className='max-h-[78dvh] w-auto max-w-full rounded-md object-contain shadow-2xl'
                     />
                     <p className='text-center text-sm text-white/80'>
-                        {shot.caption}
+                        <T text={shot.caption} />
                         {shots.length > 1 ? (
                             <span className='ml-2 text-white/50 tabular-nums'>
                                 {index! + 1} / {shots.length}
@@ -72,7 +74,7 @@ const Lightbox = ({ shots, index, onChange, title }: Props) => {
             <button
                 type='button'
                 onClick={() => onChange(null)}
-                aria-label='Close photos'
+                aria-label={translate('Close photos')}
                 className='fixed top-4 right-4 flex size-10 items-center justify-center rounded-full bg-white/90 text-[#14382a] transition hover:bg-white'>
                 <X className='size-4' />
             </button>
@@ -81,14 +83,14 @@ const Lightbox = ({ shots, index, onChange, title }: Props) => {
                     <button
                         type='button'
                         onClick={() => go(-1)}
-                        aria-label='Previous photo'
+                        aria-label={translate('Previous photo')}
                         className='fixed top-1/2 left-2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/30 sm:left-5'>
                         <ChevronLeft className='size-5' />
                     </button>
                     <button
                         type='button'
                         onClick={() => go(1)}
-                        aria-label='Next photo'
+                        aria-label={translate('Next photo')}
                         className='fixed top-1/2 right-2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur transition hover:bg-white/30 sm:right-5'>
                         <ChevronRight className='size-5' />
                     </button>
