@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
+import BrandLogo from '@/app/BrandLogo';
 import { bookingLink, golfCourses, holidayLink, holidayTiers } from '@/app/golf-data';
 import { navLinks } from '@/app/site-nav';
 
@@ -16,13 +17,7 @@ const SiteFooter = () => {
             {/* CTA strip */}
             <div className='mx-auto flex max-w-[90rem] flex-col gap-6 px-5 py-14 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8'>
                 <div className='flex items-center gap-6'>
-                    <img
-                        src='/images/brand/logo-stacked-light.webp'
-                        alt='Tee Off Chiang Mai'
-                        width={494}
-                        height={400}
-                        className='h-24 w-auto sm:h-28'
-                    />
+                    <BrandLogo className='h-24 shrink-0 sm:h-28' />
                     <p className='travel-display max-w-md text-3xl leading-tight sm:text-4xl'>
                         Your round, <span className='text-[#e2c886] italic'>arranged.</span>
                     </p>

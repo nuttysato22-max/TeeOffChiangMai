@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import { ArrowRight, ArrowUpRight, CalendarCheck, CarFront, Flag, MapPinned, MessageCircle, Users } from 'lucide-react';
 
+import BrandLogo from '@/app/BrandLogo';
 import CourseImage from '@/app/CourseImage';
 import PackageCards from '@/app/PackageCards';
 import GoogleReviewsBanner from '@/app/GoogleReviewsBanner';
@@ -77,13 +78,7 @@ const HomePage = () => {
                 <div className='absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(10,28,20,0.25)_0%,rgba(10,28,20,0.55)_70%),linear-gradient(180deg,rgba(10,28,20,0.55)_0%,rgba(10,28,20,0.1)_35%,rgba(10,28,20,0.35)_70%,rgba(10,28,20,0.85)_100%)]' />
 
                 <div className='mx-auto flex w-full max-w-[90rem] flex-1 flex-col items-center justify-center px-5 pt-28 pb-10 text-center text-white sm:px-6 lg:px-8'>
-                    <img
-                        src='/images/brand/logo-stacked-light.webp'
-                        alt='Tee Off Chiang Mai'
-                        width={494}
-                        height={400}
-                        className='h-32 w-auto drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)] sm:h-44 lg:h-52'
-                    />
+                    <BrandLogo className='h-32 drop-shadow-[0_10px_30px_rgba(0,0,0,0.45)] sm:h-44 lg:h-52' />
                     <h1 className='travel-display mt-6 text-[clamp(2.1rem,9.2vw,5.75rem)] leading-[0.95] whitespace-nowrap sm:mt-8'>
                         Play golf in <span className='text-[#e2c886] italic'>Chiang Mai</span>
                     </h1>

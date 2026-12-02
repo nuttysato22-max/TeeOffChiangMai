@@ -39,13 +39,13 @@ const SiteHeader = ({ overlay = false }: { overlay?: boolean }) => {
                         <MobileNavMenu light={transparent} />
                     </div>
                     <Link href='/' aria-label='Tee Off Chiang Mai home' className='flex items-center'>
-                        <BrandLogo size='sm' variant={transparent ? 'light' : 'dark'} />
+                        <BrandLogo className='h-14' />
                     </Link>
                 </div>
 
                 <div className='hidden grid-cols-[auto_1fr_auto] items-center gap-6 md:grid'>
                     <Link href='/' aria-label='Tee Off Chiang Mai home' className='flex items-center justify-self-start'>
-                        <BrandLogo size='md' variant={transparent ? 'light' : 'dark'} />
+                        <BrandLogo className='h-16' />
                     </Link>
 
                     <nav className='flex items-center justify-center gap-4 xl:gap-7'>
