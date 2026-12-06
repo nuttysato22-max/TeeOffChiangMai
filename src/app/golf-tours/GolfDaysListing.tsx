@@ -4,7 +4,7 @@ import { T, useLanguage } from '@/app/language';
 import { useState } from 'react';
 import Link from 'next/link';
 
-import { ArrowRight, ArrowUpRight, Check, Expand, Info, Minus, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Expand, Info, Minus, Play, Plus } from 'lucide-react';
 
 import CourseImage from '@/app/CourseImage';
 import Lightbox from '@/app/Lightbox';
@@ -28,7 +28,7 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
     const [golfers, setGolfers] = useState(2);
     const shots: LightboxShot[] = [
         ...(course.image ? [{ caption: course.name, src: course.image }] : []),
-        ...course.gallery.filter((g): g is { caption: string; src: string } => Boolean(g.src) && g.src !== course.image)
+        ...course.gallery.filter((g): g is LightboxShot => Boolean(g.src) && g.src !== course.image)
     ];
     const [active, setActive] = useState(0);
     const [zoom, setZoom] = useState<number | null>(null);
@@ -41,12 +41,12 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
             id={course.slug}
             className='grid scroll-mt-40 grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-14'
             data-reveal='card'>
-            {/* Photos */}
+            {/* Course gallery */}
             <div className={`min-w-0 ${flip ? 'lg:order-2' : ''}`}>
                 <button
                     type='button'
                     onClick={() => main && setZoom(active)}
-                    aria-label={main ? `${translate('Enlarge photo')} · ${translate(main.caption)}` : undefined}
+                    aria-label={main ? `${translate(main.videoSrc ? 'Play video' : 'Enlarge photo')} · ${translate(main.caption)}` : undefined}
                     disabled={!main}
                     className='group relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden rounded-md bg-[#0f2a1f] disabled:cursor-default'>
                     <CourseImage
@@ -59,7 +59,7 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                     />
                     {main ? (
                         <span className='absolute right-3 bottom-3 flex size-9 items-center justify-center rounded-full bg-white/90 text-[#14382a] opacity-90 shadow transition group-hover:opacity-100'>
-                            <Expand className='size-4' />
+                            {main.videoSrc ? <Play className='size-4' /> : <Expand className='size-4' />}
                         </span>
                     ) : null}
                     {bestRated ? (
@@ -74,12 +74,17 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                             <button
                                 key={shot.src}
                                 type='button'
-                                aria-label={`${translate('Show photo')} · ${translate(shot.caption)}`}
+                                aria-label={`${translate(shot.videoSrc ? 'Show video' : 'Show photo')} · ${translate(shot.caption)}`}
                                 onClick={() => setActive(i)}
                                 className={`relative h-14 w-20 flex-none overflow-hidden rounded-[3px] transition ${
                                     i === active ? 'ring-2 ring-[#c9a85a] ring-offset-2 ring-offset-[#f8f5ee]' : 'opacity-70 hover:opacity-100'
                                 }`}>
                                 <CourseImage src={shot.src} alt='' className='absolute inset-0' />
+                                {shot.videoSrc ? (
+                                    <span className='absolute inset-0 grid place-items-center bg-black/25 text-white'>
+                                        <Play className='size-5' />
+                                    </span>
+                                ) : null}
                             </button>
                         ))}
                     </div>

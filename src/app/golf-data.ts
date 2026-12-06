@@ -25,6 +25,7 @@ export type GalleryShot = {
     caption: string;
     /** Add an approved photo path, e.g. /images/golf/alpine/1.webp */
     src?: string;
+    videoSrc?: string;
 };
 
 /** true = available, false = not available, null = not confirmed yet */
@@ -74,6 +75,7 @@ export const golfCourses: GolfCourse[] = [
         image: '/images/golf/hang-dong/cover.webp',
         gallery: [
             { caption: 'Lake and palms', src: '/images/golf/hang-dong/cover.webp' },
+            { caption: 'Course video', src: '/images/golf/hang-dong/gallery-poster.jpg', videoSrc: '/images/golf/hang-dong/gallery.mp4' },
             { caption: 'Approach to a green' },
             { caption: 'Walking path' }
         ],
@@ -99,12 +101,12 @@ export const golfCourses: GolfCourse[] = [
         drivingRange: false,
         description: 'A compact nine-hole course with enough challenge to make the second loop interesting. Played walking.',
         note: 'Golf carts are sometimes available for an additional 400 THB per cart and can be shared by up to two golfers. Subject to availability.',
-        image: '/images/golf/sand-creek/lake-bunkers.webp',
+        image: '/images/golf/sand-creek/bridge.webp',
         gallery: [
-            { caption: 'Wooden bridge over the water', src: '/images/golf/sand-creek/bridge.webp' },
             { caption: 'Pond and mountain view', src: '/images/golf/sand-creek/pond.webp' },
-            { caption: 'Green at sunset', src: '/images/golf/sand-creek/sunset-green.webp' },
-            { caption: 'Green and flag', src: '/images/golf/sand-creek/green-flag.webp' }
+            { caption: 'Green and flag', src: '/images/golf/sand-creek/green-flag.webp' },
+            { caption: 'Lakeside green', src: '/images/golf/sand-creek/lakeside-green.jpg' },
+            { caption: 'Tree-lined fairway', src: '/images/golf/sand-creek/tree-lined-fairway.jpg' }
         ],
         // Checked 2026-11-24: drive time estimated from route distance; facilities from the club's site or several agreeing golf directories/reviews. null = not listed anywhere.
         details: { transfer: 'About 30–40 min', lockerRooms: null, showers: null, drivingRange: null, other: ['Clubhouse', 'Restaurant', 'Putting green', 'Caddies'] },
@@ -197,7 +199,8 @@ export const golfCourses: GolfCourse[] = [
         gallery: [
             { caption: 'Tee view over the valley', src: '/images/golf/highlands/cover.webp' },
             { caption: 'Mountain-backed fairway', src: '/images/golf/highlands/mountain-fairway.webp' },
-            { caption: 'Sunrise over the course', src: '/images/golf/highlands/sunrise.webp' }
+            { caption: 'Sunrise over the course', src: '/images/golf/highlands/sunrise.webp' },
+            { caption: 'Golfer on the tee', src: '/images/golf/highlands/golfer-on-the-tee.jpg' }
         ],
         // TODO: confirm before publishing
         // Checked 2026-11-24: drive time estimated from route distance; facilities from the club's site or several agreeing golf directories/reviews. null = not listed anywhere.
