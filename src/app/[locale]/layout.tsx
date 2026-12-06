@@ -7,6 +7,7 @@ import Script from 'next/script';
 import { notFound } from 'next/navigation';
 
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { ThemeProvider } from 'next-themes';
 
 import '@/app/globals.css';
@@ -59,6 +60,7 @@ const Layout = async ({ children, params }: { children: ReactNode; params: Promi
                     <Toaster />
                 </ThemeProvider>
                 <Analytics />
+                <SpeedInsights />
                 {process.env.NODE_ENV === 'production' && (
                     <>
                         <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`} strategy='afterInteractive' />
