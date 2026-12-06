@@ -5,6 +5,7 @@ import { Cormorant_Garamond } from 'next/font/google';
 import localFont from 'next/font/local';
 import Script from 'next/script';
 
+import { Analytics } from '@vercel/analytics/next';
 import { ThemeProvider } from 'next-themes';
 
 import '@/app/globals.css';
@@ -54,6 +55,7 @@ const Layout = ({ children }: Readonly<{ children: ReactNode }>) => {
                     </LanguageProvider>
                     <Toaster />
                 </ThemeProvider>
+                <Analytics />
                 {process.env.NODE_ENV === 'production' && (
                     <>
                         <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`} strategy='afterInteractive' />
