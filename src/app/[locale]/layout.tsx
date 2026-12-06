@@ -19,6 +19,8 @@ import { isLocale, locales, siteOrigin } from '@/app/locales';
 import { Toaster } from '@/registry/new-york-v4/ui/sonner';
 
 const googleTagId = 'G-E8SX4JJFM2';
+const googleAdsTagId = 'AW-16905434721';
+const whatsappConversion = `${googleAdsTagId}/RUleCN7eqsYdEOHskf0-`;
 
 const geistSans = localFont({
     src: '../fonts/GeistVF.woff',
@@ -70,6 +72,21 @@ const Layout = async ({ children, params }: { children: ReactNode; params: Promi
                                 function gtag() { window.dataLayer.push(arguments); }
                                 gtag('js', new Date());
                                 gtag('config', '${googleTagId}');
+                                gtag('config', '${googleAdsTagId}', {
+                                    send_page_view: false,
+                                    allow_ad_personalization_signals: false
+                                });
+
+                                function reportWhatsAppClick(event) {
+                                    if (event.type === 'auxclick' && event.button !== 1) return;
+                                    const link = event.target instanceof Element && event.target.closest('a[href]');
+                                    if (!(link instanceof HTMLAnchorElement) || link.hostname !== 'wa.me') return;
+
+                                    gtag('event', 'conversion', { send_to: '${whatsappConversion}' });
+                                }
+
+                                document.addEventListener('click', reportWhatsAppClick, true);
+                                document.addEventListener('auxclick', reportWhatsAppClick, true);
                             `}
                         </Script>
                     </>
