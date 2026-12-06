@@ -6,6 +6,7 @@ import localFont from 'next/font/local';
 import Script from 'next/script';
 
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { ThemeProvider } from 'next-themes';
 
 import '@/app/globals.css';
@@ -56,6 +57,7 @@ const Layout = ({ children }: Readonly<{ children: ReactNode }>) => {
                     <Toaster />
                 </ThemeProvider>
                 <Analytics />
+                <SpeedInsights />
                 {process.env.NODE_ENV === 'production' && (
                     <>
                         <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`} strategy='afterInteractive' />
