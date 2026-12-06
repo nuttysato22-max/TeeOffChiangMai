@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { Cormorant_Garamond } from 'next/font/google';
 import localFont from 'next/font/local';
+import Script from 'next/script';
 
 import { ThemeProvider } from 'next-themes';
 
@@ -12,6 +13,8 @@ import SmoothScroll from '@/app/SmoothScroll';
 import { CurrencyProvider } from '@/app/currency';
 import { LanguageProvider } from '@/app/language';
 import { Toaster } from '@/registry/new-york-v4/ui/sonner';
+
+const googleTagId = 'G-E8SX4JJFM2';
 
 const geistSans = localFont({
     src: './fonts/GeistVF.woff',
@@ -51,6 +54,19 @@ const Layout = ({ children }: Readonly<{ children: ReactNode }>) => {
                     </LanguageProvider>
                     <Toaster />
                 </ThemeProvider>
+                {process.env.NODE_ENV === 'production' && (
+                    <>
+                        <Script src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`} strategy='afterInteractive' />
+                        <Script id='google-tag' strategy='afterInteractive'>
+                            {`
+                                window.dataLayer = window.dataLayer || [];
+                                function gtag() { window.dataLayer.push(arguments); }
+                                gtag('js', new Date());
+                                gtag('config', '${googleTagId}');
+                            `}
+                        </Script>
+                    </>
+                )}
             </body>
         </html>
     );
