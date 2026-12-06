@@ -19,7 +19,7 @@ export const googleProfile = {
     url: 'https://www.google.com/maps?cid=10535154499033229546'
 };
 
-export const chiangMaiDriverUrl = 'https://chiang-mai-driver.com';
+export const chiangMaiDriverUrl = 'https://www.chiang-mai-driver.com/';
 
 const reviews: GoogleReview[] = [
     {

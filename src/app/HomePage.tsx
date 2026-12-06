@@ -2,7 +2,7 @@
 
 import { T, useLanguage, LocalizedLink as Link } from '@/app/language';
 
-import { ArrowRight, ArrowUpRight, CalendarCheck, CarFront, Flag, MapPinned, MessageCircle, Users } from 'lucide-react';
+import { ArrowRight, CalendarCheck, CarFront, Flag, MapPinned, MessageCircle, Users } from 'lucide-react';
 
 import BrandLogo from '@/app/BrandLogo';
 import CourseImage from '@/app/CourseImage';
@@ -294,23 +294,18 @@ const HomePage = () => {
             {/* Chiang Mai Driver by May + Google reviews */}
             <section className='leaf-overlay relative border-t border-[#14382a]/8 py-20 sm:py-24' style={beigeSection}>
                 <div className='mx-auto max-w-[90rem] px-5 sm:px-6 lg:px-8'>
-                    <div className='mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between'>
+                    <div className='mb-10'>
                         <div data-reveal='text-left' className='max-w-2xl'>
                             <h2 className='travel-display text-[2.4rem] leading-tight text-[#14382a] sm:text-5xl'>
-                                <T text="From the team behind" />{' '}<span className='italic'><T text="Chiang Mai Driver by May" /></span>
+                                <T text="From the team behind" />{' '}
+                                <a href={chiangMaiDriverUrl} className='underline decoration-[#c9a85a] underline-offset-4 italic'>
+                                    Chiang Mai Driver by May
+                                </a>
                             </h2>
                             <p className='mt-3 text-base text-slate-600'>
                                 <T text="Five years of private tours in Northern Thailand. Here’s what their guests say on Google." />
                             </p>
                         </div>
-                        <Link
-                            href={chiangMaiDriverUrl}
-                            target='_blank'
-                            rel='noopener noreferrer'
-                            className='btn-lux-ghost inline-flex w-fit items-center gap-2'>
-                            <T text="Explore Chiang Mai Driver by May" />
-                            <ArrowUpRight className='size-3.5' />
-                        </Link>
                     </div>
                     <GoogleReviewsBanner />
                 </div>

@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
 import BrandLogo from '@/app/BrandLogo';
 import { bookingLink, golfCourses, holidayLink, holidayTiers } from '@/app/golf-data';
+import { chiangMaiDriverUrl } from '@/app/reviews-data';
 import { navLinks } from '@/app/site-nav';
 
 const columnTitle = 'text-[0.62rem] font-semibold tracking-[0.28em] text-[#e2c886] uppercase';
@@ -105,6 +106,16 @@ const SiteFooter = () => {
                             <T text="Chiang Mai, Thailand" />
                         </p>
                     </div>
+                    <div className='mt-7 border-t border-white/15 pt-5'>
+                        <p className={columnTitle}><T text="From the same team" /></p>
+                        <a href={chiangMaiDriverUrl} className='mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white'>
+                            Chiang Mai Driver by May
+                            <ArrowUpRight aria-hidden='true' className='size-3.5' />
+                        </a>
+                        <p className='mt-2 text-sm leading-relaxed text-white/70'>
+                            <T text="Private drivers, airport transfers, and custom tours in Northern Thailand." />
+                        </p>
+                    </div>
                 </div>
             </div>
 
@@ -119,7 +130,7 @@ const SiteFooter = () => {
             <div className='relative border-t border-white/10'>
                 <div className='mx-auto flex max-w-[90rem] flex-col gap-2 px-5 py-6 text-xs text-white/45 sm:flex-row sm:justify-between sm:px-6 lg:px-8'>
                     <p>© {new Date().getFullYear()}<T text="Tee Off Chiang Mai. Golf holidays and golf days in Northern Thailand." /></p>
-                    <p><T text="Operated by NORTHBOUND TRAVEL CO., LTD. · From the team behind Chiang Mai Driver by May." /></p>
+                    <p><T text="Operated by NORTHBOUND TRAVEL CO., LTD." /></p>
                 </div>
             </div>
         </footer>

@@ -389,4 +389,6 @@ export const translations: Readonly<Record<string, { ko: string; ja: string }>> 
     "Enlarge photo": {"ko": "사진 확대", "ja": "写真を拡大"},
     "Show photo": {"ko": "사진 보기", "ja": "写真を表示"},
     "Day": {"ko": "일차", "ja": "日目"},
+    "From the same team": { ko: "같은 팀이 운영합니다", ja: "同じチームのサービス" },
+    "Private drivers, airport transfers, and custom tours in Northern Thailand.": { ko: "태국 북부 전용 기사, 공항 이동 및 맞춤 투어.", ja: "タイ北部の専用ドライバー、空港送迎、オーダーメイドツアー。" },
 };

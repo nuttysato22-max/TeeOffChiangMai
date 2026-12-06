@@ -389,4 +389,6 @@ export const germanTranslations: Readonly<Record<string, string>> = {
     "Enlarge photo": "Foto vergrößern",
     "Show photo": "Foto anzeigen",
     "Day": "Tag",
+    "From the same team": "Vom selben Team",
+    "Private drivers, airport transfers, and custom tours in Northern Thailand.": "Private Fahrer, Flughafentransfers und individuelle Touren in Nordthailand.",
 };
