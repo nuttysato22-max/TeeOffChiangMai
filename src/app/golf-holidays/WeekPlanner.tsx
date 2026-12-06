@@ -1,8 +1,7 @@
 'use client';
 
-import { T, useLanguage } from '@/app/language';
+import { T, useLanguage, LocalizedLink as Link } from '@/app/language';
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
 
 import { ArrowUpRight, Minus, Plus, RotateCcw, Sun } from 'lucide-react';
 
@@ -59,7 +58,7 @@ const WeekPlanner = () => {
     const dayLabel = (index: number, locale = language) => {
         if (!startDate) {
             const day = index + 1;
-            const top = locale === 'ko' ? `${day}일차` : locale === 'ja' ? `${day}日目` : `Day ${day}`;
+            const top = locale === 'ko' ? `${day}일차` : locale === 'ja' ? `${day}日目` : `${locale === 'de' ? 'Tag' : 'Day'} ${day}`;
 
             return { top, bottom: '' };
         }

@@ -1,5 +1,7 @@
 import HomePage from '@/app/HomePage';
+import { pageMetadata } from '@/app/seo';
 
+export const generateMetadata = pageMetadata('/');
 /**
  * The main page component that renders the HomePage component.
  *

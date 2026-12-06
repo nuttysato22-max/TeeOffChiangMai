@@ -1,9 +1,9 @@
 'use client';
 
-import { LanguageSelector, T, useLanguage } from '@/app/language';
+import { LanguageSelector, T, useLanguage, LocalizedLink as Link } from '@/app/language';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { unlocalizedPath } from '@/app/locales';
 
 import BrandLogo from '@/app/BrandLogo';
 import MobileNavMenu from '@/app/MobileNavMenu';
@@ -13,7 +13,7 @@ import { navLinks } from '@/app/site-nav';
 
 /** On the homepage the header floats transparently over the hero video until the visitor scrolls. */
 const SiteHeader = ({ overlay = false }: { overlay?: boolean }) => {
-    const pathname = usePathname();
+    const pathname = unlocalizedPath(usePathname());
     const { translate } = useLanguage();
     const [scrolled, setScrolled] = useState(false);
 
@@ -35,8 +35,8 @@ const SiteHeader = ({ overlay = false }: { overlay?: boolean }) => {
                     ? 'border-transparent bg-transparent'
                     : 'border-[#14382a]/8 bg-[rgba(248,245,238,0.92)] backdrop-blur-xl'
             }`}>
-            <div className='mx-auto max-w-[90rem] px-5 py-3 sm:px-6 sm:py-4 lg:px-8'>
-                <div className='grid grid-cols-[auto_1fr_auto] items-center gap-2 lg:hidden'>
+            <div className='mx-auto max-w-[90rem] px-3 py-3 sm:px-6 sm:py-4 lg:px-8'>
+                <div className='grid grid-cols-[auto_1fr_auto] items-center gap-2 xl:hidden'>
                     <Link href='/' aria-label={translate('Tee Off Chiang Mai home')} className='flex items-center'>
                         <BrandLogo className='size-12' />
                     </Link>
@@ -46,7 +46,7 @@ const SiteHeader = ({ overlay = false }: { overlay?: boolean }) => {
                     <MobileNavMenu light={transparent} />
                 </div>
 
-                <div className='hidden grid-cols-[auto_1fr_auto] items-center gap-6 lg:grid'>
+                <div className='hidden grid-cols-[auto_1fr_auto] items-center gap-6 xl:grid'>
                     <Link href='/' aria-label={translate('Tee Off Chiang Mai home')} className='flex items-center justify-self-start'>
                         <BrandLogo className='size-12' />
                     </Link>

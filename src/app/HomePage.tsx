@@ -1,7 +1,6 @@
 'use client';
 
-import { T, useLanguage } from '@/app/language';
-import Link from 'next/link';
+import { T, useLanguage, LocalizedLink as Link } from '@/app/language';
 
 import { ArrowRight, ArrowUpRight, CalendarCheck, CarFront, Flag, MapPinned, MessageCircle, Users } from 'lucide-react';
 

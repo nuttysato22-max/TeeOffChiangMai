@@ -1,6 +1,5 @@
-import { T } from '@/app/language';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import { T, LocalizedLink as Link } from '@/app/language';
+import { pageMetadata } from '@/app/seo';
 
 import { ArrowUpRight, Mail, Plus } from 'lucide-react';
 
@@ -10,11 +9,7 @@ import SiteHeader from '@/app/SiteHeader';
 import { faqGroups } from '@/app/content';
 import { bookingLink } from '@/app/golf-data';
 
-export const metadata: Metadata = {
-    title: 'FAQ | Tee Off Chiang Mai',
-    description:
-        'Questions about golf in Chiang Mai: what’s included, pickup times, rental clubs and caddies, golf holiday packages, deposits and rain checks.'
-};
+export const generateMetadata = pageMetadata('/faq');
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 

@@ -1,8 +1,7 @@
 'use client';
 
-import { T, useLanguage } from '@/app/language';
+import { T, useLanguage, LocalizedLink as Link } from '@/app/language';
 import { useState } from 'react';
-import Link from 'next/link';
 
 import { ArrowRight, ArrowUpRight, Check, Expand, Info, Minus, Play, Plus } from 'lucide-react';
 

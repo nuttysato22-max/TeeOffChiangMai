@@ -1,6 +1,5 @@
-import { T } from '@/app/language';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import { T, LocalizedLink as Link } from '@/app/language';
+import { pageMetadata } from '@/app/seo';
 
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
@@ -10,11 +9,7 @@ import SiteHeader from '@/app/SiteHeader';
 import { bookingLink } from '@/app/golf-data';
 import GolfDaysListing from '@/app/golf-tours/GolfDaysListing';
 
-export const metadata: Metadata = {
-    title: 'Golf Days | Tee Off Chiang Mai',
-    description:
-        'Single golf days in Chiang Mai: seven courses from Hang Dong to Alpine, with green fee and private hotel transfers included. Prices for 1–4 golfers.'
-};
+export const generateMetadata = pageMetadata('/golf-tours');
 
 const GolfDaysPage = () => {
     return (

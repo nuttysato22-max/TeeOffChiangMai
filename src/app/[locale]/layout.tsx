@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { Cormorant_Garamond } from 'next/font/google';
 import localFont from 'next/font/local';
 import Script from 'next/script';
+import { notFound } from 'next/navigation';
 
 import { Analytics } from '@vercel/analytics/next';
 import { ThemeProvider } from 'next-themes';
@@ -13,12 +14,13 @@ import RevealEffects from '@/app/RevealEffects';
 import SmoothScroll from '@/app/SmoothScroll';
 import { CurrencyProvider } from '@/app/currency';
 import { LanguageProvider } from '@/app/language';
+import { isLocale, locales, siteOrigin } from '@/app/locales';
 import { Toaster } from '@/registry/new-york-v4/ui/sonner';
 
 const googleTagId = 'G-E8SX4JJFM2';
 
 const geistSans = localFont({
-    src: './fonts/GeistVF.woff',
+    src: '../fonts/GeistVF.woff',
     variable: '--font-geist-sans',
     weight: '100 900'
 });
@@ -29,28 +31,29 @@ const display = Cormorant_Garamond({
     variable: '--font-display'
 });
 const geistMono = localFont({
-    src: './fonts/GeistMonoVF.woff',
+    src: '../fonts/GeistMonoVF.woff',
     variable: '--font-geist-mono',
     weight: '100 900'
 });
 
-export const metadata: Metadata = {
-    title: 'Tee Off Chiang Mai | Golf Tours in Chiang Mai & Northern Thailand',
-    description:
-        'Play golf in Chiang Mai and Northern Thailand. Tee Off Chiang Mai arranges your tee time, green fee, and private hotel pickup and drop-off.'
-};
+export const metadata: Metadata = { metadataBase: new URL(siteOrigin) };
 
-const Layout = ({ children }: Readonly<{ children: ReactNode }>) => {
+export const generateStaticParams = () => locales.map((locale) => ({ locale }));
+
+const Layout = async ({ children, params }: { children: ReactNode; params: Promise<{ locale: string }> }) => {
+    const { locale } = await params;
+    if (!isLocale(locale)) notFound();
+
     return (
         // ? https://github.com/pacocoursey/next-themes?tab=readme-ov-file#with-app
         // ? https://react.dev/reference/react-dom/client/hydrateRoot#suppressing-unavoidable-hydration-mismatch-errors
-        <html suppressHydrationWarning lang='en'>
+        <html suppressHydrationWarning lang={locale}>
             <body
                 className={`${geistSans.variable} ${geistMono.variable} ${display.variable} bg-background text-foreground overscroll-none antialiased`}>
                 <ThemeProvider attribute='class'>
                     <SmoothScroll />
                     <RevealEffects />
-                    <LanguageProvider>
+                    <LanguageProvider language={locale}>
                         <CurrencyProvider>{children}</CurrencyProvider>
                     </LanguageProvider>
                     <Toaster />

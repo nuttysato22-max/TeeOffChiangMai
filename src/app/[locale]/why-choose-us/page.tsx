@@ -1,6 +1,5 @@
-import { T } from '@/app/language';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import { T, LocalizedLink as Link } from '@/app/language';
+import { pageMetadata } from '@/app/seo';
 
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 
@@ -13,11 +12,7 @@ import { beigeSection, patternedLight } from '@/app/section-backgrounds';
 import GoogleReviewsBanner from '@/app/GoogleReviewsBanner';
 import { chiangMaiDriverUrl } from '@/app/reviews-data';
 
-export const metadata: Metadata = {
-    title: 'Why Choose Us | Tee Off Chiang Mai',
-    description:
-        'Over five years arranging private tours in Northern Thailand. Tee Off Chiang Mai handles tee times, green fees, rental clubs and private transport for your golf holiday or golf day.'
-};
+export const generateMetadata = pageMetadata('/why-choose-us');
 
 const shortServices: Record<string, string> = {
     'Tee times and green fees': 'We check availability and book your round.',

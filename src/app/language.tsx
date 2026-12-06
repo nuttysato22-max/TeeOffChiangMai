@@ -1,51 +1,38 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, type ComponentProps, type ReactNode } from 'react';
+import NextLink from 'next/link';
+import { usePathname } from 'next/navigation';
 
+import { languages, localizedPath, unlocalizedPath, type Language } from '@/app/locales';
 import { translations } from '@/app/translations';
+import { germanTranslations } from '@/app/translations.de';
 
-const languages = { en: 'English', ko: '한국어', ja: '日本語' } as const;
-type Language = keyof typeof languages;
+const LanguageContext = createContext<Language>('en');
 
-const storageKey = 'teeoff-language';
-const LanguageContext = createContext({
-    language: 'en' as Language,
-    setLanguage: (_language: Language) => {}
-});
-
-export const LanguageProvider = ({ children }: { children: ReactNode }) => {
-    const [language, updateLanguage] = useState<Language>('en');
-
-    useEffect(() => {
-        try {
-            const saved = localStorage.getItem(storageKey);
-            if (saved === 'ko' || saved === 'ja') updateLanguage(saved);
-        } catch {
-            // The selector still works when storage is unavailable.
-        }
-    }, []);
-
-    useEffect(() => {
-        document.documentElement.lang = language;
-    }, [language]);
-
-    const setLanguage = (value: Language) => {
-        updateLanguage(value);
-        try {
-            localStorage.setItem(storageKey, value);
-        } catch {
-            // The current page still uses the selected language.
-        }
-    };
-
-    return <LanguageContext.Provider value={{ language, setLanguage }}>{children}</LanguageContext.Provider>;
-};
+export const LanguageProvider = ({ children, language }: { children: ReactNode; language: Language }) => (
+    <LanguageContext.Provider value={language}>{children}</LanguageContext.Provider>
+);
 
 export const useLanguage = () => {
-    const { language, setLanguage } = useContext(LanguageContext);
-    const translate = (text: string) => (language === 'en' ? text : translations[text]?.[language] ?? text);
+    const language = useContext(LanguageContext);
+    const translate = (text: string) => {
+        if (language === 'en') return text;
+        if (language === 'de') return germanTranslations[text] ?? text;
 
-    return { language, setLanguage, translate };
+        return translations[text]?.[language] ?? text;
+    };
+
+    return { language, translate };
+};
+
+export const LocalizedLink = ({ href, ...props }: ComponentProps<typeof NextLink>) => {
+    const { language } = useLanguage();
+    const path = typeof href === 'string' && href.startsWith('/') && !href.startsWith('//')
+        ? localizedPath(href, language)
+        : href;
+
+    return <NextLink href={path} {...props} />;
 };
 
 export const T = ({ text }: { text: string }) => {
@@ -77,7 +64,8 @@ export const LocaleSelect = ({
 );
 
 export const LanguageSelector = ({ light = false }: { light?: boolean }) => {
-    const { language, setLanguage, translate } = useLanguage();
+    const { language, translate } = useLanguage();
+    const pathname = unlocalizedPath(usePathname());
 
     return (
         <div
@@ -85,19 +73,19 @@ export const LanguageSelector = ({ light = false }: { light?: boolean }) => {
             aria-label={translate('Language')}
             className={`inline-flex shrink-0 items-center gap-0.5 rounded-full border p-0.5 ${light ? 'border-white/40' : 'border-[#14382a]/25'}`}>
             {Object.entries(languages).map(([code, name]) => (
-                <button
+                <NextLink
                     key={code}
-                    type='button'
+                    href={localizedPath(pathname, code as Language)}
+                    hrefLang={code}
                     lang={code}
-                    aria-pressed={language === code}
-                    onClick={() => setLanguage(code as Language)}
-                    className={`min-h-7 rounded-full px-2 text-[0.68rem] font-semibold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a85a] ${
+                    aria-current={language === code ? 'page' : undefined}
+                    className={`inline-flex min-h-7 items-center rounded-full px-1.5 sm:px-2 text-[0.68rem] font-semibold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a85a] ${
                         language === code
                             ? light ? 'bg-white text-[#14382a]' : 'bg-[#14382a] text-white'
                             : light ? 'text-white hover:bg-white/15' : 'text-[#14382a] hover:bg-[#14382a]/10'
                     }`}>
                     {name}
-                </button>
+                </NextLink>
             ))}
         </div>
     );

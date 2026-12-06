@@ -1,6 +1,5 @@
-import { T } from '@/app/language';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import { T, LocalizedLink as Link } from '@/app/language';
+import { pageMetadata } from '@/app/seo';
 
 import { ArrowRight, ArrowUpRight, BedDouble, CarFront, Flag, MapPinned } from 'lucide-react';
 
@@ -14,11 +13,7 @@ import WeekPlanner from '@/app/golf-holidays/WeekPlanner';
 import { holidayLink } from '@/app/golf-data';
 import { beigeSection, patternedLight } from '@/app/section-backgrounds';
 
-export const metadata: Metadata = {
-    title: 'Golf Holidays | Tee Off Chiang Mai',
-    description:
-        'One- and two-week golf holidays in Northern Thailand. Choose a package or plan your own week: tee times, private transport, overnight stays and sightseeing arranged for your group.'
-};
+export const generateMetadata = pageMetadata('/golf-holidays');
 
 const included = [
     { title: 'Tee times', text: 'Chiang Mai & Chiang Rai courses', icon: Flag },

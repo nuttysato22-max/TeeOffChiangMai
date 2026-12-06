@@ -1,5 +1,4 @@
-import { T } from '@/app/language';
-import Link from 'next/link';
+import { T, LocalizedLink as Link } from '@/app/language';
 
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
