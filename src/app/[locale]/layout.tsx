@@ -18,7 +18,7 @@ import { LanguageProvider } from '@/app/language';
 import { isLocale, locales, siteOrigin } from '@/app/locales';
 import { Toaster } from '@/registry/new-york-v4/ui/sonner';
 
-const googleTagId = 'G-E8SX4JJFM2';
+const googleTagId = 'G-JPFQ07PMF9';
 const googleAdsTagId = 'AW-16905434721';
 const whatsappConversion = `${googleAdsTagId}/RUleCN7eqsYdEOHskf0-`;
 
