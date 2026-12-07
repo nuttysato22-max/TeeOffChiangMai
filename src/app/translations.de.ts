@@ -100,6 +100,7 @@ export const germanTranslations: Readonly<Record<string, string>> = {
     "Private day trips with our own drivers — price per car for your group.": "Private Tagesausflüge mit unseren Fahrern. Der Preis gilt pro Fahrzeug für Ihre Gruppe.",
     "Two weeks? Bigger group?": "Zwei Wochen? Eine größere Gruppe?",
     "We’ll plan it.": "Wir planen Ihre Reise.",
+    "You can play Sand Creek without a caddie. If you’d prefer a caddie, please let us know before booking.": "In Sand Creek können Sie ohne Caddie spielen. Wenn Sie einen Caddie wünschen, geben Sie uns bitte vor der Buchung Bescheid.",
     "Caddie fee: paid separately at the course.": "Die Caddiegebühr wird separat am Golfplatz bezahlt.",
     "Caddie tips are mandatory and paid separately.": "Das obligatorische Caddie-Trinkgeld wird separat bezahlt.",
     "Food and drinks are not included.": "Speisen und Getränke sind nicht im Preis enthalten.",
