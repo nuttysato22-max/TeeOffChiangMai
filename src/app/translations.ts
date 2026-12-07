@@ -100,6 +100,7 @@ export const translations: Readonly<Record<string, { ko: string; ja: string }>> 
     "Private day trips with our own drivers — price per car for your group.": {"ko": "전속 기사가 함께하는 프라이빗 당일 여행입니다. 차량 한 대 기준 요금입니다.", "ja": "専属ドライバーによるプライベート日帰りツアーです。料金はグループの車両1台あたりです。"},
     "Two weeks? Bigger group?": {"ko": "2주 일정인가요? 인원이 더 많나요?", "ja": "2週間の滞在や、大人数の旅行ですか？"},
     "We’ll plan it.": {"ko": "맞춤 일정을 준비해 드립니다.", "ja": "ご希望に合わせて手配します。"},
+    "You can play Sand Creek without a caddie. If you’d prefer a caddie, please let us know before booking.": {"ko": "샌드 크릭에서는 캐디 없이 플레이할 수 있습니다. 캐디를 원하시면 예약 전에 알려 주세요.", "ja": "サンドクリークではキャディなしでプレーできます。キャディをご希望の場合は、ご予約前にお知らせください。"},
     "Caddie fee: paid separately at the course.": {"ko": "캐디 요금은 골프장에서 별도로 결제합니다.", "ja": "キャディ料金はゴルフ場で別途お支払いください。"},
     "Caddie tips are mandatory and paid separately.": {"ko": "캐디 팁은 필수이며 별도로 지불합니다.", "ja": "キャディへのチップは必須で、別途お支払いください。"},
     "Food and drinks are not included.": {"ko": "음식과 음료는 별도입니다.", "ja": "飲食代は含まれていません。"},
