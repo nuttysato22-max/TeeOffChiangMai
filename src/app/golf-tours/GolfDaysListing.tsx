@@ -154,9 +154,13 @@ const CourseRow = ({ course, flip, bestRated }: { course: GolfCourse; flip: bool
                     ) : null}
                     <li className='flex gap-2'>
                         <Info className='mt-0.5 size-4 flex-none text-[#9a7b3c]' />
-                        <span>
-                            <T text="Caddie fee: paid separately at the course." />{' '}<strong className='font-semibold text-[#14382a]'><T text="Caddie tips are mandatory and paid separately." /></strong>
-                        </span>
+                        {course.slug === 'sand-creek' ? (
+                            <T text="You can play Sand Creek without a caddie. If you’d prefer a caddie, please let us know before booking." />
+                        ) : (
+                            <span>
+                                <T text="Caddie fee: paid separately at the course." />{' '}<strong className='font-semibold text-[#14382a]'><T text="Caddie tips are mandatory and paid separately." /></strong>
+                            </span>
+                        )}
                     </li>
                     <li className='flex gap-2'>
                         <Info className='mt-0.5 size-4 flex-none text-[#9a7b3c]' />
