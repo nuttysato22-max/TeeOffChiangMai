@@ -93,7 +93,7 @@ const HolidayPackages = () => {
                 {rounds} <T text="rounds of golf ·" />{' '}{7 - rounds} <T text="days to explore" />
             </p>
 
-            <div className='mt-10 grid auto-rows-fr gap-5 lg:grid-cols-3'>
+            <div className='mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pt-1 pb-3 scroll-px-1 lg:grid lg:auto-rows-fr lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:p-0'>
                 {holidayTiers.map((tier, index) => {
                     const pkg = getHolidayPackage(tier.id, rounds);
                     const golfPrice = pkg.golfPerGolfer(golfers);
@@ -109,7 +109,7 @@ const HolidayPackages = () => {
                             key={tier.id}
                             data-reveal='card'
                             style={{ transitionDelay: `${index * 110}ms` }}
-                            className={`lux-card relative flex flex-col overflow-hidden ${featured ? 'ring-1 ring-[#c9a85a]/70' : ''}`}>
+                            className={`lux-card relative flex min-w-0 shrink-0 basis-[88%] snap-start snap-always flex-col overflow-hidden last:snap-end sm:basis-[65%] ${featured ? 'ring-1 ring-[#c9a85a]/70' : ''}`}>
                             <div className='relative h-44 shrink-0'>
                                 <CourseImage src={tier.image} alt={tier.name} className='absolute inset-0' />
                                 <div className='absolute inset-0 bg-[linear-gradient(180deg,rgba(10,28,20,0.1)_0%,rgba(10,28,20,0.75)_100%)]' />
