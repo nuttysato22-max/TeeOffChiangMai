@@ -23,7 +23,7 @@ const GolferStepper = ({ value, onChange, fewerLabel, moreLabel }: {
             aria-label={fewerLabel}
             disabled={value === 1}
             onClick={() => onChange(-1)}
-            className='flex size-9 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
+            className='flex size-11 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
             <Minus className='size-3.5' />
         </button>
         <span aria-live='polite' className='travel-display w-5 text-center text-2xl text-[#14382a] tabular-nums'>
@@ -34,7 +34,7 @@ const GolferStepper = ({ value, onChange, fewerLabel, moreLabel }: {
             aria-label={moreLabel}
             disabled={value === 4}
             onClick={() => onChange(1)}
-            className='flex size-9 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
+            className='flex size-11 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
             <Plus className='size-3.5' />
         </button>
     </div>
@@ -80,7 +80,7 @@ const HolidayPackages = () => {
                                 role='tab'
                                 aria-selected={rounds === option}
                                 onClick={() => setRounds(option)}
-                                className={`rounded-full px-4 py-2 text-[0.7rem] font-semibold tracking-[0.16em] uppercase transition sm:px-5 ${
+                                className={`min-h-11 rounded-full px-3 text-[0.7rem] font-semibold tracking-[0.16em] uppercase transition sm:px-5 ${
                                     rounds === option ? 'bg-[#14382a] text-[#f6efe0]' : 'text-[#14382a]/70 hover:text-[#14382a]'
                                 }`}>
                                 {option}×

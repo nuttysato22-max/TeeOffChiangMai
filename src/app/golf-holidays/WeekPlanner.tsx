@@ -134,7 +134,7 @@ const WeekPlanner = () => {
                                 aria-label={translate('Fewer golfers')}
                                 onClick={() => setGroupSize((n) => Math.max(1, n - 1))}
                                 disabled={groupSize === 1}
-                                className='flex size-9 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
+                                className='flex size-11 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
                                 <Minus className='size-3.5' />
                             </button>
                             <span className='travel-display w-6 text-center text-3xl text-[#14382a] tabular-nums'>{groupSize}</span>
@@ -143,7 +143,7 @@ const WeekPlanner = () => {
                                 aria-label={translate('More golfers')}
                                 onClick={() => setGroupSize((n) => Math.min(MAX_GROUP, n + 1))}
                                 disabled={groupSize === MAX_GROUP}
-                                className='flex size-9 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
+                                className='flex size-11 items-center justify-center rounded-full border border-[#14382a]/20 text-[#14382a] transition hover:bg-[#14382a] hover:text-white disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#14382a]'>
                                 <Plus className='size-3.5' />
                             </button>
                         </div>
@@ -156,7 +156,7 @@ const WeekPlanner = () => {
                             type='date'
                             value={startDate}
                             onChange={(e) => setStartDate(e.target.value)}
-                            className='mt-2 block h-9 rounded-md border border-[#14382a]/20 bg-white px-3 text-sm text-[#14382a] outline-none focus:border-[#c9a85a]'
+                            className='mt-2 block h-11 rounded-md border border-[#14382a]/20 bg-white px-3 text-sm text-[#14382a] outline-none focus:border-[#c9a85a]'
                         />
                     </label>
                 </div>
@@ -165,7 +165,7 @@ const WeekPlanner = () => {
                     <button
                         type='button'
                         onClick={reset}
-                        className='inline-flex items-center gap-1.5 text-[0.68rem] font-semibold tracking-[0.18em] whitespace-nowrap text-[#14382a]/70 uppercase hover:text-[#14382a]'>
+                        className='inline-flex min-h-11 items-center gap-1.5 px-2 text-[0.68rem] font-semibold tracking-[0.18em] whitespace-nowrap text-[#14382a]/70 uppercase hover:text-[#14382a]'>
                         <RotateCcw className='size-3.5' />
                         <T text="Clear" />
                     </button>

@@ -362,6 +362,7 @@ export const germanTranslations: Readonly<Record<string, string>> = {
     "No": "Nein",
     "Not listed — ask us": "Nicht angegeben. Fragen Sie uns gerne.",
     "Ask us": "Fragen Sie uns",
+    "Jump to course": "Zum Golfplatz springen",
     "Lowest price": "Niedrigster Preis",
     "Top rated": "Beste Bewertung",
     "Relax": "Entspannen",

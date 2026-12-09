@@ -212,7 +212,7 @@ const HomePage = () => {
             </section>
 
             {/* 4. Why choose us: photo split */}
-            <section className='relative grid bg-[#10291f] text-white lg:grid-cols-2'>
+            <section className='relative grid overflow-x-clip bg-[#10291f] text-white lg:grid-cols-2'>
                 <div className='relative min-h-[360px] sm:min-h-[460px] lg:min-h-[640px]'>
                     <img
                         src='/images/golf/alpine/lakeside-green.webp'

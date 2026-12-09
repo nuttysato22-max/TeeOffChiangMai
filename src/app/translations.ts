@@ -362,6 +362,7 @@ export const translations: Readonly<Record<string, { ko: string; ja: string }>> 
     "No": {"ko": "없음", "ja": "なし"},
     "Not listed — ask us": {"ko": "정보 없음 · 문의해 주세요", "ja": "情報なし · お問い合わせください"},
     "Ask us": {"ko": "문의해 주세요", "ja": "お問い合わせください"},
+    "Jump to course": {"ko": "골프장 바로가기", "ja": "ゴルフ場へ移動"},
     "Lowest price": {"ko": "낮은 가격순", "ja": "料金が安い順"},
     "Top rated": {"ko": "높은 평점순", "ja": "評価が高い順"},
     "Relax": {"ko": "휴식", "ja": "休養"},
